@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Dispo — autour de moi",
+  "short_name": "Dispo",
+  "description": "Dites aux gens à moins de 3 km que vous êtes dispo : courir, se balader, un café, papoter, faire la fête, du roller, de la musique…",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": ["social", "lifestyle", "sports"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

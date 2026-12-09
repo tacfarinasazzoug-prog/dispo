@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dispo autour de moi</title>
+<meta name="claude:search" content="Application mobile de proximité au design de verre transparent, avec des icônes en gouttes d'eau en perspective : on annonce qu'on est disponible pour courir, se balader, un café, papoter, faire la fête, du roller ou de la musique, et les personnes à moins de 3 km le voient sur un radar. Demandes, messagerie, avis libres et compteur d'utilisateurs. Disponible en plusieurs langues.">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dispo">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: calme, lumineux, high-tech — une salle de contrôle en verre
+   IDEA: des écrans holographiques posés sur du verre, comme dans un bureau du futur
+   PICTURE: radar holographique cyan sur une dalle de verre, hexagones en filigrane
+   COLOUR and TYPE: fond blanc, verre translucide, gouttes colorées par activité ; Fredoka + Nunito, tout en rondeurs
+   LAYOUT: appli mobile, panneaux de verre, barre d'onglets flottante */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#040c14);--card:light-dark(rgb(255 255 255 / .58),rgb(10 32 46 / .55));--solid:light-dark(#f7fcfe,#0a1a26);--ink:light-dark(#0a2230,#dff6ff);--mute:light-dark(#567282,#7ea3b6);--line:light-dark(rgb(0 150 190 / .2),rgb(60 220 255 / .16));--line2:light-dark(rgb(0 150 190 / .42),rgb(60 220 255 / .38));--acc:#19d6ef;--acc-ink:#012029;--hi:light-dark(#0092b3,#3fe6ff);--hexin:light-dark(#f2fbfe,#0b2131);--glow:0 0 0 1px light-dark(rgb(255 255 255 / .7),rgb(120 230 255 / .06)) inset,0 10px 30px -12px light-dark(rgb(0 120 160 / .28),rgb(0 200 255 / .22))}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%;overscroll-behavior-y:none}
+body{margin:0;background-color:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;}
+h1,h2,h3{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:500;letter-spacing:-.01em;line-height:1.1;margin:0;text-wrap:balance}
+.mono{font-family:Fredoka,Nunito,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;padding:0 max(16px,env(safe-area-inset-left)) calc(104px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.box{background:var(--card);border:1px solid var(--line2);box-shadow:var(--glow);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.btn{min-height:46px;border:1px solid rgb(255 255 255 / .5);border-radius:14px;padding:10px 20px;font-weight:600;background:var(--acc);color:var(--acc-ink);box-shadow:0 0 22px -4px rgb(25 214 239 / .7),0 1px 0 rgb(255 255 255 / .6) inset;transition:transform .12s,box-shadow .2s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:default;box-shadow:none}
+.btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.btn.small{min-height:40px;padding:8px 14px;font-size:14.5px}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-course" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="M13.5 7.5 11 13M8 10.5l5-2.5 3 3.5 3 .5M11 13l3.5 3-1 5M11 13l-3 4H4.5"/></symbol>
+  <symbol id="i-balade" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M12 7.5v6M12 9.5l-3.5 3M12 9.5l3 2.5M12 13.5l-3 7.5M12 13.5l3 7.5M18 8v13"/></symbol>
+  <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11.5h1.5a2 2 0 0 1 0 4H16M3 21.5h15"/><path d="M8 3.5c-1 1 1 2 0 3.5M12 3.5c-1 1 1 2 0 3.5"/></symbol>
+  <symbol id="i-papote" viewBox="0 0 24 24"><path d="M3 4.5h12v8H8.5L5 15.5v-3H3z"/><path d="M17.5 8.5H21v8h-2v3l-3.5-3H11v-1.5"/></symbol>
+  <symbol id="i-verre" viewBox="0 0 24 24"><path d="M7 3h10l-.8 5.5a4.2 4.2 0 0 1-8.4 0zM12 13v7.5M8.5 21h7M7.6 6.5h8.8"/></symbol>
+  <symbol id="i-fete" viewBox="0 0 24 24"><path d="M4 20.5l4-11.5 7.5 7.5z"/><path d="M6.3 14.5l3.2 3.2M13 3v2.5M19 9h2.5M17.5 4.5 16 6M20.5 14l-2.5-.5M11 8.5c.5-2.5 2.5-4 5-4M15.5 13c1-1.5 3-2 5-1.5"/></symbol>
+  <symbol id="i-danse" viewBox="0 0 24 24"><path d="M12 2v3.5"/><circle cx="12" cy="12.5" r="7"/><path d="M5 12.5h14M12 5.5v14M6.5 8.5h11M6.5 16.5h11"/></symbol>
+  <symbol id="i-shopping" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 13H6.2zM9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+  <symbol id="i-resto" viewBox="0 0 24 24"><path d="M5 3v5a2 2 0 0 0 4 0V3M7 10v11M17.5 3c-2 1.2-3 4-3 8h3v10"/></symbol>
+  <symbol id="i-visite" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/><path d="M17.5 10.5h.01"/></symbol>
+  <symbol id="i-roller" viewBox="0 0 24 24"><path d="M6 2.5h5v8l5.5 1.8A2.5 2.5 0 0 1 18.5 15v2H6zM11 6h-2M11 8.5H9"/><circle cx="8.5" cy="20" r="1.7"/><circle cx="15.5" cy="20" r="1.7"/></symbol>
+  <symbol id="i-muscu" viewBox="0 0 24 24"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></symbol>
+  <symbol id="i-dessin" viewBox="0 0 24 24"><path d="M4 20l1.2-5L15.8 4.4a2 2 0 0 1 2.8 0l1 1a2 2 0 0 1 0 2.8L9 18.8zM14 6.2l3.8 3.8M14 20.5h6"/></symbol>
+  <symbol id="i-musique" viewBox="0 0 24 24"><path d="M9 18V6l11-2.5V16M9 10l11-2.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></symbol>
+  <symbol id="i-autre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 1 1 3.7 2.4c-.7.3-1.2.9-1.2 1.7v.6M12 17h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-avis" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
+</svg>
+
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:calc(12px + env(safe-area-inset-top)) 0 12px;background:color-mix(in srgb,var(--bg) 70%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:baseline;gap:10px;flex:1}
+.brand h1{font-size:29px;font-weight:600;letter-spacing:.02em}
+.brand h1 i{display:inline-block;width:9px;height:9px;background:var(--acc);margin-left:4px;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);box-shadow:0 0 10px var(--acc)}
+.brand small{color:var(--mute);font-size:12px;white-space:nowrap}
+.pillbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:500;white-space:nowrap;background:var(--card);border:1px solid var(--line2);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pillbtn .ico{width:17px;height:17px}
+.geo[data-s=active]{color:var(--hi);box-shadow:0 0 14px -4px var(--acc)}
+.geo[data-s=active]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+.lang{position:relative}
+.lang select{position:absolute;inset:0;opacity:0;font-size:16px;cursor:pointer}
+.demo-bar{font-size:12px;color:var(--mute);border:1px dashed var(--line2);border-radius:12px;padding:7px 11px;margin-bottom:12px;background:var(--card)}
+@media(max-width:400px){.brand small{display:none}.geo span{display:none}}
+</style>
+<div class="app">
+<header class="top">
+  <div class="brand"><h1 class="logo" aria-label="Dispo"><span>d</span><span class="ii">ı<b aria-hidden="true"></b></span><span>s</span><span>p</span><span>o</span></h1><small class="mono" id="brandSub"></small></div>
+  <label class="pillbtn lang mono" id="langBtn"><svg class="ico"><use href="#i-globe"/></svg><b id="langTxt">FR</b><select id="langSel" aria-label="Langue / Language"></select></label>
+  <button class="pillbtn geo mono" id="geoBtn" data-s="off"><svg class="ico"><use href="#i-pin"/></svg><span id="geoTxt"></span></button>
+</header>
+<p class="demo-bar mono hidden" id="demoBar"></p>
+
+<style>
+.view{display:none}.view.on{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.radarbox{position:relative;border-radius:24px;padding:12px;margin:2px 0 14px;overflow:hidden}
+.radarbox .hd{position:relative;display:flex;justify-content:space-between;align-items:baseline;padding:4px 6px 0;font-size:15px}
+.radarbox .hd b{font-family:Fredoka,sans-serif;font-weight:600}
+.radarbox .hd span{font-size:12px;color:var(--hi)}
+.radar{position:relative;width:min(100%,360px);aspect-ratio:1;margin:0 auto}
+.radar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.radar .tk{stroke:var(--line2);stroke-width:1}.radar .tk2{stroke:var(--hi)}
+.radar .rg{fill:none;stroke:var(--line2);stroke-width:1;stroke-dasharray:2 4}.radar .rg.out{stroke-dasharray:none;stroke:var(--hi);filter:drop-shadow(0 0 4px rgb(25 214 239 / .8))}
+.radar .cr{stroke:var(--line);stroke-width:1}
+.radar .lb{fill:var(--hi);font:10px Fredoka,sans-serif}
+.radar .trail{fill:var(--acc);opacity:.16}.radar .beam{stroke:var(--acc);stroke-width:1.6;filter:drop-shadow(0 0 5px #19d6ef)}
+.radar .dot{cursor:pointer}
+.radar .dot .b{fill:var(--hexin);stroke:var(--hi);stroke-width:1.3;transition:stroke-width .15s}
+.radar .dot:hover .b,.radar .dot:focus .b{stroke-width:2.6}
+.radar .di{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.radar .halo{fill:none;stroke:var(--acc);stroke-width:1.2;animation:halo 2.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+.radar .ctr{fill:var(--acc);filter:drop-shadow(0 0 6px #19d6ef)}
+@keyframes halo{0%{opacity:.9;transform:scale(.75)}100%{opacity:0;transform:scale(1.6)}}
+.sweep{transform-origin:150px 150px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--card);font-size:13.5px;font-weight:500;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.chip .ico{width:17px;height:17px}
+.chip[aria-pressed=true]{background:rgb(25 214 239 / .2);color:var(--hi);border-color:var(--acc);box-shadow:0 0 14px -4px var(--acc)}
+.empty{text-align:center;padding:28px 12px;color:var(--mute)}
+.empty h2{color:var(--ink);font-size:23px;margin-bottom:8px}
+.empty .btn{margin-top:12px}
+.card{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;border-radius:20px;padding:14px;margin-bottom:10px;overflow:hidden}
+.card>*{position:relative}
+.card.flash{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 24px -4px var(--acc)}
+.badge{position:relative;width:48px;height:52px;display:grid;place-items:center;color:var(--hi);background:var(--line2);clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+.badge::before{content:"";position:absolute;inset:1.5px;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);background:var(--hexin)}
+.badge>svg{position:relative}
+.tag{display:block;font-size:11.5px;color:var(--hi);margin-bottom:2px}
+.card h3{font-size:19px}
+.meta{font:12.5px Fredoka,sans-serif;color:var(--mute);display:flex;flex-wrap:wrap;gap:2px 12px;margin:4px 0 8px}
+.meta b{color:var(--ink);font-weight:500;white-space:nowrap}
+.card p{margin:0 0 10px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.linkbtn{background:none;border:0;color:var(--mute);font-size:13px;min-height:40px;padding:0 6px;display:inline-flex;align-items:center;gap:4px}
+.linkbtn .ico{width:15px;height:15px}
+</style>
+<main>
+<section class="view on" id="v-autour">
+  <div class="radarbox box" id="radar"><div class="hd"><b id="radarTitle"></b><span class="mono" id="radarCount"></span></div><div class="radar"><svg id="radarSvg" viewBox="0 0 300 300" role="img"></svg></div></div>
+  <div class="chips" id="filtres"></div>
+  <div id="liste"></div>
+</section>
+
+<style>
+.form h2{font-size:29px;margin:6px 0 4px}
+.form .sub{color:var(--mute);margin:0 0 16px}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin-bottom:18px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 4px;border-radius:18px;font-size:12.5px;font-weight:500;text-align:center;min-height:100px;line-height:1.25}
+.act .badge{width:42px;height:46px}
+.act[aria-pressed=true]{background:rgb(25 214 239 / .2);color:var(--ink);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 26px -6px var(--acc)}
+.act[aria-pressed=true] .badge{background:var(--acc)}
+label.lbl{display:block;font-weight:500;margin:0 0 6px}
+textarea,input[type=text]{width:100%;font-size:16px;border:1px solid var(--line2);background:var(--card);border-radius:14px;padding:12px 14px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgb(25 214 239 / .2)}
+textarea{resize:vertical;min-height:76px}
+.count{font:12px Fredoka,sans-serif;color:var(--mute);text-align:right;margin:4px 0 14px}
+.durees{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.note{font-size:13px;color:var(--mute);border:1px dashed var(--line2);border-radius:14px;padding:10px 12px;margin:0 0 16px;background:var(--card)}
+.mine{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--acc);color:var(--ink);border-radius:24px;padding:22px;margin-top:6px;box-shadow:0 0 30px -8px var(--acc),var(--glow);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.mine::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:1px solid var(--line2);box-shadow:0 0 0 34px transparent,0 0 0 35px var(--line);pointer-events:none}
+.mine .meta b{color:var(--hi)}
+.mine h2{font-size:26px;margin:14px 0 4px}
+</style>
+<section class="view form" id="v-dispo"></section>
+
+<style>
+.conv{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border-radius:20px;padding:12px;margin-bottom:10px}
+.conv .badge{width:42px;height:46px}
+.conv .txt{flex:1}
+.conv .txt b{display:block;font-weight:500}
+.conv .txt span{font-size:13px;color:var(--mute)}
+.pill{font:11.5px Fredoka,sans-serif;border-radius:8px;padding:3px 8px;white-space:nowrap;border:1px solid var(--line2);color:var(--mute)}
+.pill.ok{border-color:var(--acc);color:var(--hi);box-shadow:0 0 10px -3px var(--acc)}
+.dotn{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc);flex:none}
+.sect{font:12px Fredoka,sans-serif;color:var(--hi);margin:16px 0 8px}
+</style>
+<section class="view" id="v-messages"></section>
+
+<style>
+.avis h2{font-size:29px;margin:6px 0 4px}
+.avis .sub{color:var(--mute);margin:0 0 14px}
+.com{border-radius:20px;padding:14px;margin-bottom:10px}
+.com header{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:4px}
+.com header b{font-weight:500}
+.com header time{font:12px Fredoka,sans-serif;color:var(--mute)}
+.com p{margin:0 0 4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.com .you{font:11px Fredoka,sans-serif;color:var(--hi);margin-left:6px}
+</style>
+<section class="view avis" id="v-avis"></section>
+
+<style>
+.foot{margin:28px 0 8px;padding:18px 4px 0;border-top:1px solid var(--line2);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;color:var(--mute);font-size:13px}
+.foot .n{display:flex;align-items:baseline;gap:8px}
+.foot .n b{font:500 24px Fredoka,sans-serif;color:var(--hi);letter-spacing:-.02em;text-shadow:0 0 14px rgb(25 214 239 / .5)}
+.foot .ios{flex-basis:100%;font-size:12.5px}
+</style>
+<footer class="foot">
+  <div class="n"><b id="nbUsers">—</b><span id="nbUsersTxt"></span></div>
+  <button class="btn small ghost hidden" id="installBtn"><svg class="ico" style="width:17px;height:17px;vertical-align:-3px"><use href="#i-dl"/></svg> <span id="installTxt"></span></button>
+  <p class="ios hidden" id="iosHint"></p>
+</footer>
+</main>
+</div>
+
+<style>
+.tabs{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;pointer-events:none}
+.tabs>div{pointer-events:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:100%;max-width:520px;padding:5px;border-radius:22px}
+.tab{position:relative;background:none;border:1px solid transparent;min-height:56px;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:500;color:var(--mute);transition:background .2s,color .2s}
+.tab[aria-selected=true]{background:rgb(25 214 239 / .18);color:var(--hi);border-color:var(--acc);box-shadow:0 0 16px -4px var(--acc)}
+.tab .n{position:absolute;top:5px;left:calc(50% + 7px);min-width:18px;height:18px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font:600 11px Fredoka,sans-serif;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 8px var(--acc)}
+</style>
+<nav class="tabs" aria-label="Navigation"><div role="tablist" class="box">
+  <button class="tab" role="tab" data-v="autour" aria-selected="true"><svg class="ico"><use href="#i-radar"/></svg><span data-t="tab_around"></span></button>
+  <button class="tab" role="tab" data-v="dispo" aria-selected="false"><svg class="ico"><use href="#i-plus"/></svg><span data-t="tab_free"></span></button>
+  <button class="tab" role="tab" data-v="messages" aria-selected="false"><svg class="ico"><use href="#i-chat"/></svg><span data-t="tab_msgs"></span><span class="n hidden" id="badgeMsg">0</span></button>
+  <button class="tab" role="tab" data-v="avis" aria-selected="false"><svg class="ico"><use href="#i-avis"/></svg><span data-t="tab_reviews"></span></button>
+</div></nav>
+
+<style>
+.sheet{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .25s ease;visibility:hidden}
+.sheet.open{transform:none;visibility:visible}
+.sheet header{display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;border-bottom:1px solid var(--line2);background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.sheet header .t{flex:1}
+.sheet header b{display:block;font:500 17px Fredoka,sans-serif}
+.sheet header span{font:12px Fredoka,sans-serif;color:var(--hi)}
+.sheet header .badge{width:38px;height:42px}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:0;background:none;display:grid;place-items:center}
+.safety{font:12px Fredoka,sans-serif;color:var(--mute);padding:8px 14px;text-align:center;border-bottom:1px solid var(--line)}
+.msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px;max-width:560px;width:100%;margin:0 auto;-webkit-overflow-scrolling:touch}
+.m{max-width:80%;padding:9px 13px;border-radius:16px 16px 16px 4px;background:var(--card);border:1px solid var(--line2);align-self:flex-start;overflow-wrap:anywhere;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.m.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:var(--acc);color:var(--acc-ink);border-color:transparent;box-shadow:0 0 18px -6px var(--acc)}
+.m time{display:block;font:10.5px Fredoka,sans-serif;opacity:.6;margin-top:2px}
+.compose{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line2);background:var(--card);max-width:560px;width:100%;margin:0 auto}
+.compose input{flex:1}
+.compose .btn{width:48px;padding:0;display:grid;place-items:center}
+.modal{position:fixed;inset:0;z-index:20;background:light-dark(rgb(200 230 240 / .45),rgb(0 10 18 / .6));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:end center;padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+.modal .boxm{background:light-dark(rgb(255 255 255 / .82),rgb(8 26 38 / .88));border:1px solid var(--acc);border-radius:26px;padding:22px;width:100%;max-width:520px;max-height:88dvh;overflow-y:auto;box-shadow:0 0 40px -10px var(--acc)}
+.modal .boxm::before{content:"";display:block;width:14px;height:16px;background:var(--acc);clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);margin-bottom:16px;filter:drop-shadow(0 0 6px var(--acc))}
+.modal h2{font-size:25px;margin-bottom:8px}
+.modal p{color:var(--mute);margin:0 0 14px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:14.5px}
+.check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#0092b3}
+.reasons{display:grid;gap:6px;margin-bottom:12px}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:light-dark(rgb(10 34 48 / .92),rgb(25 214 239 / .92));color:light-dark(#e6fbff,#012029);padding:10px 16px;border-radius:14px;font-size:14px;z-index:30;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 0 20px -6px var(--acc)}
+.toast.on{opacity:1}
+@media(min-width:600px){.modal{place-items:center}}
+</style>
+<div class="sheet" id="chat" aria-hidden="true">
+  <header>
+    <button class="iconbtn" id="chatBack"><svg class="ico"><use href="#i-back"/></svg></button>
+    <span id="chatBadge"></span><div class="t"><b id="chatName"></b><span id="chatSub"></span></div>
+    <button class="iconbtn" id="chatReport"><svg class="ico"><use href="#i-flag"/></svg></button>
+  </header>
+  <div class="safety" id="safety"></div>
+  <div class="msgs" id="msgs"></div>
+  <form class="compose" id="compose">
+    <input type="text" id="msgIn" maxlength="1000" autocomplete="off">
+    <button class="btn" id="sendBtn"><svg class="ico"><use href="#i-send"/></svg></button>
+  </form>
+</div>
+<div class="modal hidden" id="modal"><div class="boxm" id="modalBox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style id="drops">
+/* Gouttes d'eau : volume et transparence, sans aucun dégradé (aplats + reflets nets) */
+:root{--pane:light-dark(rgb(255 255 255 / .5),rgb(20 50 68 / .45));--edge:light-dark(rgb(255 255 255 / .9),rgb(170 240 255 / .32));--rim:light-dark(rgb(255 255 255 / .95),rgb(200 248 255 / .35));--drop:light-dark(rgb(0 80 120 / .26),rgb(0 0 0 / .55));--water:light-dark(rgb(25 214 239 / .16),rgb(25 214 239 / .14));--waterB:light-dark(rgb(255 255 255 / .95),rgb(190 245 255 / .55));--waterIn:light-dark(rgb(0 140 180 / .28),rgb(0 0 0 / .45))}
+.top{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.box,.pillbtn,.chip,textarea,input[type=text],.demo-bar,.note,.m:not(.me),.sheet header,.compose,.mine,.btn.ghost,.modal .boxm{background:var(--pane);border:1px solid var(--edge);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 1.5px 1.5px 0 var(--rim),0 14px 32px -16px var(--drop)}
+.card,.radarbox,.com,.conv{border-radius:28px}
+.radarbox{border-radius:36px}
+.chip,.pillbtn{border-radius:999px}
+textarea,input[type=text]{border-radius:22px}
+.modal .boxm{border-radius:34px}
+.modal{background:light-dark(rgb(210 235 245 / .35),rgb(0 10 18 / .5))}
+.modal .boxm::before{clip-path:none;border-radius:50%;width:16px;height:16px;filter:none;box-shadow:inset 0 -3px 4px rgb(0 120 150 / .35)}
+.brand h1 i{clip-path:none;border-radius:50%;width:10px;height:10px;box-shadow:inset 0 -2px 3px rgb(0 120 150 / .4)}
+.chip[aria-pressed=true]{background:rgb(25 214 239 / .28);border-color:var(--waterB);color:var(--ink);box-shadow:inset 1.5px 1.5px 0 var(--rim),inset 0 -6px 12px var(--waterIn),0 10px 22px -10px rgb(25 214 239 / .9)}
+
+/* Boutons-gouttes : aplat cyan + reflet blanc net */
+.btn:not(.ghost),.m.me,.tab[aria-selected=true]{position:relative;overflow:hidden;background:#19d6ef;color:#012029;border:1px solid rgb(255 255 255 / .85);box-shadow:inset 0 -8px 14px rgb(0 105 135 / .35),inset 0 2px 2px rgb(255 255 255 / .8),0 12px 24px -10px rgb(25 214 239 / .95)}
+.btn{border-radius:999px}
+.btn:not(.ghost)::after,.tab[aria-selected=true]::after,.m.me::after{content:"";position:absolute;left:12%;top:3px;width:30%;height:22%;border-radius:999px;background:rgb(255 255 255 / .45);pointer-events:none}
+.tab[aria-selected=true]::after{left:16%;width:20%;height:14%}
+.btn:disabled{filter:grayscale(.6)}
+.tabs>div{border-radius:999px;padding:6px;background:var(--pane);border:1px solid var(--edge);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 1.5px 1.5px 0 var(--rim),0 14px 32px -16px var(--drop)}
+.tab{border-radius:999px}
+.tab[aria-selected=true] .n{z-index:1}
+.m.me{border-radius:20px 20px 6px 20px}.m:not(.me){border-radius:20px 20px 20px 6px}
+
+/* Icônes = gouttes d'eau bombées */
+.badge{clip-path:none;position:relative;border-radius:50% 50% 50% 50% / 56% 56% 44% 44%;background:var(--water);border:1px solid var(--waterB);color:var(--hi);box-shadow:inset 0 -7px 10px var(--waterIn),inset 0 3px 5px rgb(255 255 255 / .55),0 9px 12px -7px var(--drop);-webkit-backdrop-filter:blur(6px) saturate(1.8);backdrop-filter:blur(6px) saturate(1.8)}
+.badge::before{content:"";position:absolute;inset:auto;clip-path:none;left:20%;top:13%;width:32%;height:20%;border-radius:50%;background:rgb(255 255 255 / .92);transform:rotate(-28deg)}
+.badge::after{content:"";position:absolute;right:20%;bottom:17%;width:11%;height:11%;border-radius:50%;background:rgb(255 255 255 / .6)}
+.badge>svg{position:relative;transform:scale(1.1) translateY(1px)}
+.card .badge{width:50px;height:46px;align-self:start;margin-top:4px}
+
+/* Grille d'activités en perspective */
+.acts{perspective:900px;perspective-origin:50% 0;gap:10px}
+.act{border-radius:26px;transform:rotateX(16deg);transform-origin:50% 100%;transform-style:preserve-3d;background:var(--pane);border:1px solid var(--edge);box-shadow:inset 1.5px 1.5px 0 var(--rim),0 18px 22px -16px var(--drop);transition:transform .25s}
+.act .badge{width:60px;height:54px;margin-bottom:2px}
+.act .badge .ico{width:26px;height:26px}
+.act[aria-pressed=true]{transform:rotateX(6deg) translateY(-4px);background:rgb(25 214 239 / .18);border-color:var(--waterB);color:var(--ink);box-shadow:inset 1.5px 1.5px 0 var(--rim),0 22px 26px -16px rgb(25 214 239 / .8)}
+.act[aria-pressed=true] .badge{background:rgb(25 214 239 / .45);animation:wobble .6s ease}
+.act:active .badge,.dot:active{animation:wobble .5s ease}
+@keyframes wobble{30%{transform:scale(1.14,.86)}60%{transform:scale(.94,1.07)}100%{transform:scale(1)}}
+
+/* Radar : dôme d'eau, points-gouttes */
+.radar::before{content:"";position:absolute;inset:6.5%;border-radius:50%;background:rgb(25 214 239 / .07);border:1px solid var(--waterB);box-shadow:inset 0 -18px 30px -12px var(--waterIn),inset 0 10px 18px -10px rgb(255 255 255 / .8),0 22px 30px -22px var(--drop)}
+.radar::after{content:"";position:absolute;left:24%;top:12%;width:22%;height:9%;border-radius:50%;background:light-dark(rgb(255 255 255 / .55),rgb(200 245 255 / .13));transform:rotate(-24deg);pointer-events:none;z-index:2}
+.radar svg{z-index:1}
+.radar .dot .b{fill:rgb(25 214 239 / .2);stroke:var(--waterB);stroke-width:1.2}
+.radar .dot .hl{fill:#fff;opacity:.9;pointer-events:none}
+.radar .dot{transform-box:fill-box;transform-origin:center}
+
+/* Couleurs d'eau par activité (aplats transparents) */
+:root{--w:25 214 239;--wi:#0092b3}
+.badge{background:rgb(var(--w) / .24);color:light-dark(var(--wi),rgb(var(--w)));box-shadow:inset 0 -7px 10px rgb(var(--w) / .45),inset 0 3px 5px rgb(255 255 255 / .55),0 9px 12px -7px rgb(var(--w) / .6)}
+.act{background:color-mix(in srgb,rgb(var(--w)) 7%,var(--pane))}
+.act[aria-pressed=true]{background:rgb(var(--w) / .22);box-shadow:inset 1.5px 1.5px 0 var(--rim),0 22px 26px -14px rgb(var(--w) / .85)}
+.act[aria-pressed=true] .badge{background:rgb(var(--w) / .55);color:#fff}
+.chip[style*="--w"] .ico{color:light-dark(var(--wi),rgb(var(--w)))}
+.chip[aria-pressed=true][style*="--w"]{background:rgb(var(--w) / .26);box-shadow:inset 1.5px 1.5px 0 var(--rim),inset 0 -6px 12px rgb(var(--w) / .35),0 10px 22px -10px rgb(var(--w) / .9)}
+.card[style*="--w"] .tag{color:light-dark(var(--wi),rgb(var(--w)))}
+.card.flash{border-color:rgb(var(--w));box-shadow:0 0 0 1px rgb(var(--w)),0 0 24px -4px rgb(var(--w))}
+.mine{border-color:rgb(var(--w));box-shadow:inset 1.5px 1.5px 0 var(--rim),0 0 30px -8px rgb(var(--w)),0 14px 32px -16px var(--drop)}
+.mine .meta b{color:light-dark(var(--wi),rgb(var(--w)))}
+.radar .dot .b{fill:rgb(var(--w) / .32);stroke:var(--waterB)}
+.radar .dot .di{stroke:light-dark(var(--wi),#fff)}
+.radar .dot .halo{stroke:rgb(var(--w))}
+
+/* Fond blanc, logo et écriture fun */
+:root{--pane:rgb(244 249 252 / .82);--edge:#dbe9f0;--rim:#ffffff;--drop:rgb(40 90 120 / .2)}
+body{background:#fff;font-weight:600}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;letter-spacing:0}
+.form h2,.avis h2,.empty h2,.modal h2{font-size:30px}
+.logo{display:flex;align-items:flex-end;font:600 34px/1 Fredoka,sans-serif!important;letter-spacing:-1px!important;color:var(--ink)}
+.logo span{display:inline-block;position:relative;animation:wave 3.6s ease-in-out infinite}
+.logo span:nth-child(2){animation-delay:.12s}.logo span:nth-child(3){animation-delay:.24s}.logo span:nth-child(4){animation-delay:.36s}.logo span:nth-child(5){animation-delay:.48s}
+@keyframes wave{0%,68%,100%{transform:translateY(0)}78%{transform:translateY(-4px)}88%{transform:translateY(1px)}}
+.logo .ii b{position:absolute;left:50%;top:1px;width:9px;height:11px;margin-left:-4.5px;border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;background:#19d6ef;box-shadow:inset 0 -2px 3px rgb(0 110 140 / .4);animation:drip 3.6s ease-in-out infinite .12s}
+.logo .ii b::after{content:"";position:absolute;left:2px;top:2px;width:3px;height:2.5px;border-radius:50%;background:#fff}
+@keyframes drip{0%,66%,100%{transform:translateY(0) scale(1)}76%{transform:translateY(-9px) scale(.92,1.1)}86%{transform:translateY(0) scale(1.18,.82)}92%{transform:scale(.95,1.05)}}
+.brand small{font-weight:700;color:var(--mute)}
+.btn{font-family:Fredoka,sans-serif;font-weight:600;font-size:16.5px;letter-spacing:.2px}
+.tab{font-family:Fredoka,sans-serif;font-weight:500;font-size:12.5px}
+.act{font-weight:700}
+.card h3,.conv .txt b,.com header b{font-family:Fredoka,sans-serif;font-weight:600}
+.foot .n b{color:#19b3cc;text-shadow:none;font-weight:600}
+
+/* Profondeur : textes en relief et boutons épais qui s'enfoncent (aplats, pas de dégradé) */
+:root{--depth-txt:0 1px 0 #ffffff,0 2px 0 #d9e7ee,0 3px 0 #c8dbe5,0 4px 0 #b9d0dc,0 8px 12px rgb(0 60 90 / .2)}
+.logo span{text-shadow:var(--depth-txt)}
+h2,.radarbox .hd b,.card h3{text-shadow:0 1px 0 #fff,0 2px 0 #dce9ef,0 3px 0 #cbdde6,0 6px 10px rgb(0 60 90 / .16)}
+.foot .n b{text-shadow:0 1px 0 #fff,0 2px 0 #bfeaf2,0 3px 0 #a5dfea,0 6px 10px rgb(0 120 150 / .2)}
+
+.btn:not(.ghost),.tab[aria-selected=true]{box-shadow:inset 0 2px 2px rgb(255 255 255 / .8),inset 0 -3px 0 rgb(0 105 135 / .25),0 5px 0 #0e9fb9,0 12px 20px -6px rgb(25 214 239 / .7);text-shadow:0 1px 0 rgb(255 255 255 / .55);transition:transform .1s,box-shadow .1s}
+.btn:not(.ghost):active,.tab[aria-selected=true]:active{transform:translateY(4px);box-shadow:inset 0 2px 2px rgb(255 255 255 / .8),0 1px 0 #0e9fb9,0 4px 8px -4px rgb(25 214 239 / .6)}
+.btn.ghost{box-shadow:inset 1.5px 1.5px 0 #fff,0 4px 0 #d3e3eb,0 10px 18px -10px var(--drop);transition:transform .1s,box-shadow .1s}
+.btn.ghost:active{transform:translateY(3px);box-shadow:inset 1.5px 1.5px 0 #fff,0 1px 0 #d3e3eb}
+.btn:disabled{transform:none;box-shadow:0 2px 0 #cfdde4}
+.chip,.pillbtn{box-shadow:inset 1.5px 1.5px 0 #fff,0 3px 0 #d6e5ec,0 8px 14px -10px var(--drop);transition:transform .1s,box-shadow .1s}
+.chip:active,.pillbtn:active{transform:translateY(2px);box-shadow:inset 1.5px 1.5px 0 #fff,0 1px 0 #d6e5ec}
+.chip[aria-pressed=true][style*="--w"]{box-shadow:inset 1.5px 1.5px 0 #fff,0 3px 0 rgb(var(--w) / .55),0 10px 18px -10px rgb(var(--w) / .9)}
+.chip[aria-pressed=true]:not([style*="--w"]){box-shadow:inset 1.5px 1.5px 0 #fff,0 3px 0 #8fdfec,0 10px 18px -10px rgb(25 214 239 / .9)}
+.act{box-shadow:inset 1.5px 1.5px 0 #fff,0 6px 0 color-mix(in srgb,rgb(var(--w)) 22%,#e3edf2),0 18px 22px -16px var(--drop)}
+.act[aria-pressed=true]{box-shadow:inset 1.5px 1.5px 0 #fff,0 3px 0 rgb(var(--w) / .6),0 18px 24px -14px rgb(var(--w) / .85)}
+.act .ico,.act[aria-pressed=true] .badge{filter:drop-shadow(0 1px 0 rgb(255 255 255 / .6))}
+.tag,.meta b{text-shadow:0 1px 0 #fff}
+</style>
+<script type="module">
+{
+/* ================= CONFIGURATION =================
+   Laisser vide = mode démo (données fictives).
+   Pour le vrai service : renseigner l'URL et la clé publique (anon) Supabase. */
+const CONFIG = { SUPABASE_URL: "https://mfgtnjqcsynzdvtyngza.supabase.co", SUPABASE_ANON_KEY: "sb_publishable_KHsUicXFj8Ovd99L1IDB7Q_tXx5qsec", RAYON_KM: 3 };
+const DEMO = !CONFIG.SUPABASE_URL;
+const KM = CONFIG.RAYON_KM;
+
+/* ================= TRADUCTIONS ================= */
+const LANGS = { fr:"Français", en:"English", es:"Español", de:"Deutsch", it:"Italiano" };
+const I18N = {
+fr:{brand_sub:"rayon {km} km",geo_off:"Activer",geo_search:"Recherche…",geo_active:"Localisé·e",geo_pause:"En pause",geo_refused:"Refusée",geo_error:"Indisponible",geo_demo:"Position démo",
+demo_bar:"Mode démo : personnes, messages et avis sont fictifs.",around:"Autour de vous",count0:"personne pour l'instant",count1:"1 personne dispo",countN:"{n} personnes dispo",
+nopos_t:"Qui est dispo autour de vous ?",nopos:"Activez la localisation pour voir les annonces à moins de {km} km. Elle n'est utilisée que lorsque l'appli est ouverte, et floutée à environ 500 m.",nopos_refused:"La localisation a été refusée. Vous pouvez l'autoriser dans les réglages du navigateur.",nopos_error:"Impossible d'obtenir votre position sur cet appareil.",btn_geo:"Activer la localisation",btn_demo:"Utiliser une position de démo (Paris)",
+empty_t:"Personne pour l'instant",empty:"Soyez la première personne dispo dans le coin.",btn_free:"Je suis dispo",all:"Tout",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"encore {m} min",left_h:"encore {h} h{m}",ended:"terminé",
+join:"Je suis partant·e",open_chat:"Ouvrir le chat",sent:"Demande envoyée",no:"Pas cette fois",report:"Signaler",
+form_t:"Je suis dispo pour…",form_sub:"Les personnes à moins de {km} km verront votre annonce.",msg_l:"Un petit mot (facultatif)",msg_ph:"Ex. : footing de 5 km au parc, rythme tranquille",dur_l:"Pendant combien de temps ?",form_note:"Position floutée à environ 500 m. Seule une distance approximative est montrée. L'annonce disparaît automatiquement.",publish:"Je suis dispo !",need_geo:"Activez d'abord la localisation",
+mine_t:"Vous êtes dispo : {a}",mine_vis:"visible à {km} km",mine_req1:"1 demande à voir",mine_reqN:"{n} demandes à voir",withdraw:"Retirer mon annonce",mine_note:"Votre annonce reste visible à l'endroit où vous l'avez publiée jusqu'à sa fin. Votre position n'est pas suivie quand l'appli est fermée.",
+msgs_empty_t:"Pas encore de messages",msgs_empty:"Proposez-vous sur une annonce, ou publiez la vôtre pour recevoir des demandes.",s_received:"Demandes reçues",s_convs:"Conversations",wants:"{p} veut se joindre",accept:"Accepter",refuse:"Refuser",st_open:"chat ouvert",st_refused:"refusée",st_wait:"en attente",r_recv:"demande reçue",r_yours:"votre demande",
+safety:"Retrouvez-vous dans un lieu public et prévenez un proche.",chat_ph:"Écrire un message…",chat_empty:"Dites bonjour et fixez un point de rendez-vous.",back:"Retour",send:"Envoyer",
+ob_t:"Bienvenue sur Dispo",ob:"Trouvez quelqu'un près de chez vous pour courir, se balader, papoter, faire la fête, du roller, de la musique…",ob_lang:"Langue",ob_pseudo:"Votre pseudo",ob_ph:"Ex. : Sam",ob_18:"J'ai 18 ans ou plus.",ob_geo:"J'accepte que ma position, floutée à environ 500 m, soit utilisée uniquement quand l'appli est ouverte.",ob_go:"C'est parti",
+rq_t:"Rejoindre {p}",rq_ph:"Ex. : je peux être là dans 15 min",rq_send:"Envoyer la demande",cancel:"Annuler",
+rp_t:"Signaler",rp:"La personne sera aussi bloquée : vous ne verrez plus ses annonces et elle ne verra plus les vôtres.",reasons:["Comportement inapproprié","Spam ou arnaque","Faux profil","Semble mineur","Autre"],block_only:"Bloquer sans signaler",
+t_pseudo:"Choisissez un pseudo d'au moins 2 caractères",t_age:"L'appli est réservée aux 18 ans et plus",t_sent:"Demande envoyée",t_accepted:"Demande acceptée, le chat est ouvert",t_withdrawn:"Annonce retirée",t_published:"C'est en ligne ! Les gens autour peuvent vous rejoindre",t_reported:"Merci, signalement envoyé. Personne bloquée.",t_blocked:"Personne bloquée",t_need_geo:"Activez la localisation",t_err:"Une erreur est survenue",t_offline:"Connexion au service impossible",
+tab_around:"Autour",tab_free:"Je suis dispo",tab_msgs:"Messages",tab_reviews:"Avis",
+av_t:"Votre avis sur Dispo",av_sub:"Idées, bugs, envies : écrivez librement. Les avis sont visibles par tous.",av_ph:"Ce que vous aimez, ce qui manque…",av_send:"Publier mon avis",av_del:"Supprimer",av_you:"vous",av_empty:"Aucun avis pour l'instant. Soyez le premier !",t_av_ok:"Merci pour votre avis !",t_av_del:"Avis supprimé",t_av_rep:"Avis signalé, merci",t_av_short:"Écrivez au moins quelques mots",
+users:"personnes ont déjà utilisé Dispo",users1:"personne a déjà utilisé Dispo",install:"Installer l'appli",ios:"Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ».",
+acts:{course:"Courir",balade:"Se balader",cafe:"Boire un café",papote:"Papoter",verre:"Boire un verre",fete:"Faire la fête",danse:"Danser",shopping:"Shopping",resto:"Manger",visite:"Visiter le coin",roller:"Roller",muscu:"Muscu",dessin:"Dessin",musique:"Faire de la musique",autre:"Autre"},
+dirs:["N","NE","E","SE","S","SO","O","NO"]},
+en:{brand_sub:"{km} km radius",geo_off:"Enable",geo_search:"Locating…",geo_active:"Located",geo_pause:"Paused",geo_refused:"Denied",geo_error:"Unavailable",geo_demo:"Demo location",
+demo_bar:"Demo mode: people, messages and reviews are fictional.",around:"Around you",count0:"nobody yet",count1:"1 person free",countN:"{n} people free",
+nopos_t:"Who's free around you?",nopos:"Turn on location to see posts within {km} km. It is only used while the app is open, and blurred to about 500 m.",nopos_refused:"Location was denied. You can allow it in your browser settings.",nopos_error:"Your location isn't available on this device.",btn_geo:"Turn on location",btn_demo:"Use a demo location (Paris)",
+empty_t:"Nobody yet",empty:"Be the first one free around here.",btn_free:"I'm free",all:"All",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"{m} min left",left_h:"{h} h{m} left",ended:"ended",
+join:"I'm in",open_chat:"Open chat",sent:"Request sent",no:"Not this time",report:"Report",
+form_t:"I'm free to…",form_sub:"People within {km} km will see your post.",msg_l:"A short note (optional)",msg_ph:"E.g. easy 5 km run in the park",dur_l:"For how long?",form_note:"Location blurred to about 500 m. Only an approximate distance is shown. Your post disappears automatically.",publish:"I'm free!",need_geo:"Turn on location first",
+mine_t:"You're free: {a}",mine_vis:"visible within {km} km",mine_req1:"1 request to see",mine_reqN:"{n} requests to see",withdraw:"Remove my post",mine_note:"Your post stays where you published it until it ends. Your location isn't tracked when the app is closed.",
+msgs_empty_t:"No messages yet",msgs_empty:"Join someone's post, or publish yours to get requests.",s_received:"Requests received",s_convs:"Conversations",wants:"{p} wants to join",accept:"Accept",refuse:"Decline",st_open:"chat open",st_refused:"declined",st_wait:"pending",r_recv:"request received",r_yours:"your request",
+safety:"Meet in a public place and tell someone you trust.",chat_ph:"Write a message…",chat_empty:"Say hi and pick a meeting point.",back:"Back",send:"Send",
+ob_t:"Welcome to Dispo",ob:"Find someone nearby to run, stroll, chat, party, roller skate, make music…",ob_lang:"Language",ob_pseudo:"Your nickname",ob_ph:"E.g. Sam",ob_18:"I am 18 or older.",ob_geo:"I agree that my location, blurred to about 500 m, is used only while the app is open.",ob_go:"Let's go",
+rq_t:"Join {p}",rq_ph:"E.g. I can be there in 15 min",rq_send:"Send request",cancel:"Cancel",
+rp_t:"Report",rp:"This person will also be blocked: you won't see each other's posts anymore.",reasons:["Inappropriate behaviour","Spam or scam","Fake profile","Seems underage","Other"],block_only:"Block without reporting",
+t_pseudo:"Pick a nickname of at least 2 characters",t_age:"This app is for people 18 and over",t_sent:"Request sent",t_accepted:"Request accepted, chat is open",t_withdrawn:"Post removed",t_published:"You're live! People nearby can join you",t_reported:"Thanks, report sent. Person blocked.",t_blocked:"Person blocked",t_need_geo:"Turn on location",t_err:"Something went wrong",t_offline:"Can't reach the service",
+tab_around:"Around",tab_free:"I'm free",tab_msgs:"Messages",tab_reviews:"Reviews",
+av_t:"Your review of Dispo",av_sub:"Ideas, bugs, wishes: write freely. Reviews are visible to everyone.",av_ph:"What you like, what's missing…",av_send:"Post my review",av_del:"Delete",av_you:"you",av_empty:"No reviews yet. Be the first!",t_av_ok:"Thanks for your review!",t_av_del:"Review deleted",t_av_rep:"Review reported, thanks",t_av_short:"Write at least a few words",
+users:"people have already used Dispo",users1:"person has already used Dispo",install:"Install the app",ios:"On iPhone: tap Share, then “Add to Home Screen”.",
+acts:{course:"Run",balade:"Stroll",cafe:"Coffee",papote:"Chat",verre:"Grab a drink",fete:"Party",danse:"Dance",shopping:"Shopping",resto:"Eat out",visite:"Explore the area",roller:"Roller skating",muscu:"Workout",dessin:"Drawing",musique:"Make music",autre:"Other"},
+dirs:["N","NE","E","SE","S","SW","W","NW"]},
+es:{brand_sub:"radio {km} km",geo_off:"Activar",geo_search:"Buscando…",geo_active:"Ubicado",geo_pause:"En pausa",geo_refused:"Denegada",geo_error:"No disponible",geo_demo:"Ubicación demo",
+demo_bar:"Modo demo: personas, mensajes y opiniones son ficticios.",around:"A tu alrededor",count0:"nadie por ahora",count1:"1 persona disponible",countN:"{n} personas disponibles",
+nopos_t:"¿Quién está libre cerca de ti?",nopos:"Activa la ubicación para ver anuncios a menos de {km} km. Solo se usa con la app abierta y se difumina a unos 500 m.",nopos_refused:"Se denegó la ubicación. Puedes permitirla en los ajustes del navegador.",nopos_error:"No se puede obtener tu ubicación en este dispositivo.",btn_geo:"Activar la ubicación",btn_demo:"Usar una ubicación demo (París)",
+empty_t:"Nadie por ahora",empty:"Sé la primera persona libre por aquí.",btn_free:"Estoy libre",all:"Todo",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"quedan {m} min",left_h:"quedan {h} h{m}",ended:"terminado",
+join:"Me apunto",open_chat:"Abrir el chat",sent:"Solicitud enviada",no:"Esta vez no",report:"Denunciar",
+form_t:"Estoy libre para…",form_sub:"Las personas a menos de {km} km verán tu anuncio.",msg_l:"Una nota (opcional)",msg_ph:"Ej.: correr 5 km por el parque, ritmo tranquilo",dur_l:"¿Durante cuánto tiempo?",form_note:"Ubicación difuminada a unos 500 m. Solo se muestra una distancia aproximada. El anuncio desaparece solo.",publish:"¡Estoy libre!",need_geo:"Activa primero la ubicación",
+mine_t:"Estás libre: {a}",mine_vis:"visible a {km} km",mine_req1:"1 solicitud por ver",mine_reqN:"{n} solicitudes por ver",withdraw:"Retirar mi anuncio",mine_note:"Tu anuncio sigue visible donde lo publicaste hasta que termine. Tu ubicación no se sigue con la app cerrada.",
+msgs_empty_t:"Aún no hay mensajes",msgs_empty:"Apúntate a un anuncio o publica el tuyo para recibir solicitudes.",s_received:"Solicitudes recibidas",s_convs:"Conversaciones",wants:"{p} quiere unirse",accept:"Aceptar",refuse:"Rechazar",st_open:"chat abierto",st_refused:"rechazada",st_wait:"pendiente",r_recv:"solicitud recibida",r_yours:"tu solicitud",
+safety:"Quedad en un lugar público y avisa a alguien de confianza.",chat_ph:"Escribe un mensaje…",chat_empty:"Saluda y elegid un punto de encuentro.",back:"Volver",send:"Enviar",
+ob_t:"Bienvenido a Dispo",ob:"Encuentra a alguien cerca para correr, pasear, charlar, salir de fiesta, patinar, hacer música…",ob_lang:"Idioma",ob_pseudo:"Tu apodo",ob_ph:"Ej.: Sam",ob_18:"Tengo 18 años o más.",ob_geo:"Acepto que mi ubicación, difuminada a unos 500 m, se use solo con la app abierta.",ob_go:"Vamos",
+rq_t:"Unirse a {p}",rq_ph:"Ej.: puedo estar ahí en 15 min",rq_send:"Enviar solicitud",cancel:"Cancelar",
+rp_t:"Denunciar",rp:"La persona también quedará bloqueada: ya no veréis vuestros anuncios.",reasons:["Comportamiento inapropiado","Spam o estafa","Perfil falso","Parece menor","Otro"],block_only:"Bloquear sin denunciar",
+t_pseudo:"Elige un apodo de al menos 2 caracteres",t_age:"La app es solo para mayores de 18 años",t_sent:"Solicitud enviada",t_accepted:"Solicitud aceptada, el chat está abierto",t_withdrawn:"Anuncio retirado",t_published:"¡Publicado! La gente cerca puede unirse",t_reported:"Gracias, denuncia enviada. Persona bloqueada.",t_blocked:"Persona bloqueada",t_need_geo:"Activa la ubicación",t_err:"Se produjo un error",t_offline:"No se puede conectar con el servicio",
+tab_around:"Cerca",tab_free:"Estoy libre",tab_msgs:"Mensajes",tab_reviews:"Opiniones",
+av_t:"Tu opinión sobre Dispo",av_sub:"Ideas, errores, deseos: escribe libremente. Las opiniones son visibles para todos.",av_ph:"Lo que te gusta, lo que falta…",av_send:"Publicar mi opinión",av_del:"Eliminar",av_you:"tú",av_empty:"Aún no hay opiniones. ¡Sé el primero!",t_av_ok:"¡Gracias por tu opinión!",t_av_del:"Opinión eliminada",t_av_rep:"Opinión denunciada, gracias",t_av_short:"Escribe al menos unas palabras",
+users:"personas ya han usado Dispo",users1:"persona ya ha usado Dispo",install:"Instalar la app",ios:"En iPhone: toca Compartir y luego «Añadir a pantalla de inicio».",
+acts:{course:"Correr",balade:"Pasear",cafe:"Tomar un café",papote:"Charlar",verre:"Tomar algo",fete:"Ir de fiesta",danse:"Bailar",shopping:"Compras",resto:"Comer",visite:"Conocer la zona",roller:"Patinar",muscu:"Gimnasio",dessin:"Dibujo",musique:"Hacer música",autre:"Otro"},
+dirs:["N","NE","E","SE","S","SO","O","NO"]},
+de:{brand_sub:"Radius {km} km",geo_off:"Aktivieren",geo_search:"Suche…",geo_active:"Geortet",geo_pause:"Pausiert",geo_refused:"Abgelehnt",geo_error:"Nicht verfügbar",geo_demo:"Demo-Standort",
+demo_bar:"Demo-Modus: Personen, Nachrichten und Bewertungen sind fiktiv.",around:"In deiner Nähe",count0:"noch niemand",count1:"1 Person frei",countN:"{n} Personen frei",
+nopos_t:"Wer hat in deiner Nähe Zeit?",nopos:"Aktiviere den Standort, um Angebote im Umkreis von {km} km zu sehen. Er wird nur bei geöffneter App genutzt und auf etwa 500 m unscharf gemacht.",nopos_refused:"Der Standort wurde abgelehnt. Du kannst ihn in den Browser-Einstellungen erlauben.",nopos_error:"Dein Standort ist auf diesem Gerät nicht verfügbar.",btn_geo:"Standort aktivieren",btn_demo:"Demo-Standort verwenden (Paris)",
+empty_t:"Noch niemand",empty:"Sei die erste Person hier in der Nähe.",btn_free:"Ich habe Zeit",all:"Alle",lt1:"< 1 km",dist:"≈ {d} km",dir:"Richt. {d}",left_m:"noch {m} Min.",left_h:"noch {h} Std.{m}",ended:"beendet",
+join:"Ich bin dabei",open_chat:"Chat öffnen",sent:"Anfrage gesendet",no:"Diesmal nicht",report:"Melden",
+form_t:"Ich habe Zeit für…",form_sub:"Personen im Umkreis von {km} km sehen dein Angebot.",msg_l:"Kurze Nachricht (optional)",msg_ph:"Z. B.: lockere 5 km im Park",dur_l:"Wie lange?",form_note:"Standort auf etwa 500 m unscharf. Nur eine ungefähre Entfernung wird angezeigt. Dein Angebot verschwindet automatisch.",publish:"Ich habe Zeit!",need_geo:"Aktiviere zuerst den Standort",
+mine_t:"Du hast Zeit: {a}",mine_vis:"sichtbar im Umkreis von {km} km",mine_req1:"1 Anfrage ansehen",mine_reqN:"{n} Anfragen ansehen",withdraw:"Angebot zurückziehen",mine_note:"Dein Angebot bleibt dort sichtbar, wo du es veröffentlicht hast, bis es endet. Dein Standort wird bei geschlossener App nicht verfolgt.",
+msgs_empty_t:"Noch keine Nachrichten",msgs_empty:"Schließ dich einem Angebot an oder veröffentliche deins, um Anfragen zu bekommen.",s_received:"Erhaltene Anfragen",s_convs:"Unterhaltungen",wants:"{p} möchte mitmachen",accept:"Annehmen",refuse:"Ablehnen",st_open:"Chat offen",st_refused:"abgelehnt",st_wait:"ausstehend",r_recv:"Anfrage erhalten",r_yours:"deine Anfrage",
+safety:"Trefft euch an einem öffentlichen Ort und sag jemandem Bescheid.",chat_ph:"Nachricht schreiben…",chat_empty:"Sag Hallo und vereinbart einen Treffpunkt.",back:"Zurück",send:"Senden",
+ob_t:"Willkommen bei Dispo",ob:"Finde jemanden in der Nähe zum Laufen, Spazieren, Quatschen, Feiern, Rollschuhfahren, Musizieren…",ob_lang:"Sprache",ob_pseudo:"Dein Spitzname",ob_ph:"Z. B.: Sam",ob_18:"Ich bin mindestens 18 Jahre alt.",ob_geo:"Ich bin einverstanden, dass mein auf etwa 500 m unscharfer Standort nur bei geöffneter App genutzt wird.",ob_go:"Los geht's",
+rq_t:"{p} begleiten",rq_ph:"Z. B.: ich kann in 15 Min. da sein",rq_send:"Anfrage senden",cancel:"Abbrechen",
+rp_t:"Melden",rp:"Die Person wird auch blockiert: Ihr seht eure Angebote nicht mehr.",reasons:["Unangemessenes Verhalten","Spam oder Betrug","Falsches Profil","Scheint minderjährig","Sonstiges"],block_only:"Blockieren ohne Meldung",
+t_pseudo:"Wähle einen Spitznamen mit mindestens 2 Zeichen",t_age:"Die App ist nur für Personen ab 18 Jahren",t_sent:"Anfrage gesendet",t_accepted:"Anfrage angenommen, der Chat ist offen",t_withdrawn:"Angebot zurückgezogen",t_published:"Online! Leute in der Nähe können mitmachen",t_reported:"Danke, Meldung gesendet. Person blockiert.",t_blocked:"Person blockiert",t_need_geo:"Aktiviere den Standort",t_err:"Ein Fehler ist aufgetreten",t_offline:"Dienst nicht erreichbar",
+tab_around:"Nähe",tab_free:"Ich habe Zeit",tab_msgs:"Nachrichten",tab_reviews:"Bewertungen",
+av_t:"Deine Meinung zu Dispo",av_sub:"Ideen, Fehler, Wünsche: schreib frei. Bewertungen sind für alle sichtbar.",av_ph:"Was dir gefällt, was fehlt…",av_send:"Bewertung veröffentlichen",av_del:"Löschen",av_you:"du",av_empty:"Noch keine Bewertungen. Sei die erste Person!",t_av_ok:"Danke für deine Bewertung!",t_av_del:"Bewertung gelöscht",t_av_rep:"Bewertung gemeldet, danke",t_av_short:"Schreib wenigstens ein paar Worte",
+users:"Personen haben Dispo schon genutzt",users1:"Person hat Dispo schon genutzt",install:"App installieren",ios:"Auf dem iPhone: Teilen antippen, dann „Zum Home-Bildschirm“.",
+acts:{course:"Laufen",balade:"Spazieren",cafe:"Kaffee trinken",papote:"Quatschen",verre:"Etwas trinken",fete:"Feiern",danse:"Tanzen",shopping:"Shoppen",resto:"Essen gehen",visite:"Die Gegend erkunden",roller:"Rollschuh",muscu:"Krafttraining",dessin:"Zeichnen",musique:"Musik machen",autre:"Sonstiges"},
+dirs:["N","NO","O","SO","S","SW","W","NW"]},
+it:{brand_sub:"raggio {km} km",geo_off:"Attiva",geo_search:"Ricerca…",geo_active:"Localizzato",geo_pause:"In pausa",geo_refused:"Negata",geo_error:"Non disponibile",geo_demo:"Posizione demo",
+demo_bar:"Modalità demo: persone, messaggi e recensioni sono fittizi.",around:"Intorno a te",count0:"ancora nessuno",count1:"1 persona libera",countN:"{n} persone libere",
+nopos_t:"Chi è libero intorno a te?",nopos:"Attiva la posizione per vedere gli annunci entro {km} km. Viene usata solo con l'app aperta e sfocata a circa 500 m.",nopos_refused:"La posizione è stata negata. Puoi consentirla nelle impostazioni del browser.",nopos_error:"Impossibile ottenere la posizione su questo dispositivo.",btn_geo:"Attiva la posizione",btn_demo:"Usa una posizione demo (Parigi)",
+empty_t:"Ancora nessuno",empty:"Sii la prima persona libera qui vicino.",btn_free:"Sono libero",all:"Tutto",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"ancora {m} min",left_h:"ancora {h} h{m}",ended:"finito",
+join:"Ci sto",open_chat:"Apri la chat",sent:"Richiesta inviata",no:"Non stavolta",report:"Segnala",
+form_t:"Sono libero per…",form_sub:"Le persone entro {km} km vedranno il tuo annuncio.",msg_l:"Un messaggio (facoltativo)",msg_ph:"Es.: corsetta di 5 km al parco, ritmo tranquillo",dur_l:"Per quanto tempo?",form_note:"Posizione sfocata a circa 500 m. Viene mostrata solo una distanza approssimativa. L'annuncio scompare da solo.",publish:"Sono libero!",need_geo:"Attiva prima la posizione",
+mine_t:"Sei libero: {a}",mine_vis:"visibile entro {km} km",mine_req1:"1 richiesta da vedere",mine_reqN:"{n} richieste da vedere",withdraw:"Ritira il mio annuncio",mine_note:"Il tuo annuncio resta visibile dove l'hai pubblicato fino alla fine. La tua posizione non viene seguita con l'app chiusa.",
+msgs_empty_t:"Ancora nessun messaggio",msgs_empty:"Unisciti a un annuncio o pubblica il tuo per ricevere richieste.",s_received:"Richieste ricevute",s_convs:"Conversazioni",wants:"{p} vuole unirsi",accept:"Accetta",refuse:"Rifiuta",st_open:"chat aperta",st_refused:"rifiutata",st_wait:"in attesa",r_recv:"richiesta ricevuta",r_yours:"la tua richiesta",
+safety:"Incontratevi in un luogo pubblico e avvisa qualcuno di fiducia.",chat_ph:"Scrivi un messaggio…",chat_empty:"Saluta e scegliete un punto d'incontro.",back:"Indietro",send:"Invia",
+ob_t:"Benvenuto su Dispo",ob:"Trova qualcuno vicino per correre, passeggiare, chiacchierare, fare festa, pattinare, suonare…",ob_lang:"Lingua",ob_pseudo:"Il tuo nickname",ob_ph:"Es.: Sam",ob_18:"Ho almeno 18 anni.",ob_geo:"Accetto che la mia posizione, sfocata a circa 500 m, sia usata solo con l'app aperta.",ob_go:"Andiamo",
+rq_t:"Unisciti a {p}",rq_ph:"Es.: posso esserci tra 15 min",rq_send:"Invia richiesta",cancel:"Annulla",
+rp_t:"Segnala",rp:"La persona verrà anche bloccata: non vedrete più i vostri annunci.",reasons:["Comportamento inappropriato","Spam o truffa","Profilo falso","Sembra minorenne","Altro"],block_only:"Blocca senza segnalare",
+t_pseudo:"Scegli un nickname di almeno 2 caratteri",t_age:"L'app è riservata ai maggiori di 18 anni",t_sent:"Richiesta inviata",t_accepted:"Richiesta accettata, la chat è aperta",t_withdrawn:"Annuncio ritirato",t_published:"Online! Chi è vicino può unirsi",t_reported:"Grazie, segnalazione inviata. Persona bloccata.",t_blocked:"Persona bloccata",t_need_geo:"Attiva la posizione",t_err:"Si è verificato un errore",t_offline:"Impossibile raggiungere il servizio",
+tab_around:"Vicino",tab_free:"Sono libero",tab_msgs:"Messaggi",tab_reviews:"Recensioni",
+av_t:"La tua opinione su Dispo",av_sub:"Idee, bug, desideri: scrivi liberamente. Le recensioni sono visibili a tutti.",av_ph:"Cosa ti piace, cosa manca…",av_send:"Pubblica la recensione",av_del:"Elimina",av_you:"tu",av_empty:"Ancora nessuna recensione. Sii il primo!",t_av_ok:"Grazie per la recensione!",t_av_del:"Recensione eliminata",t_av_rep:"Recensione segnalata, grazie",t_av_short:"Scrivi almeno qualche parola",
+users:"persone hanno già usato Dispo",users1:"persona ha già usato Dispo",install:"Installa l'app",ios:"Su iPhone: tocca Condividi, poi «Aggiungi alla schermata Home».",
+acts:{course:"Correre",balade:"Passeggiare",cafe:"Un caffè",papote:"Chiacchierare",verre:"Bere qualcosa",fete:"Fare festa",danse:"Ballare",shopping:"Shopping",resto:"Mangiare",visite:"Scoprire la zona",roller:"Pattinare",muscu:"Palestra",dessin:"Disegno",musique:"Fare musica",autre:"Altro"},
+dirs:["N","NE","E","SE","S","SO","O","NO"]}
+};
+const ACT_KEYS = ["course","balade","cafe","papote","verre","fete","danse","shopping","resto","visite","roller","muscu","dessin","musique","autre"];
+const WATER = { course:["255 107 74","#c4381a"], balade:["46 204 113","#138a4a"], cafe:["176 122 74","#7a4a22"], papote:["59 130 246","#1d4ed8"], verre:["236 72 153","#b0175f"], fete:["250 204 21","#946500"], danse:["168 85 247","#7022c4"], shopping:["244 114 182","#b5176e"], resto:["239 68 68","#b91c1c"], visite:["20 184 166","#0b7d71"], roller:["132 204 22","#4d7c0f"], muscu:["100 116 139","#334155"], dessin:["249 115 22","#b3500a"], musique:["99 102 241","#3f3fd1"], autre:["14 165 233","#0369a1"] };
+const wv = k => { const w = WATER[k] || WATER.autre; return `--w:${w[0]};--wi:${w[1]}`; };
+const DUREES = [[30,"30 min"],[60,"1 h"],[120,"2 h"],[180,"3 h"]];
+const GRID = 0.005; // ~500 m : la position exacte ne quitte jamais le téléphone
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = { get(k){try{return localStorage.getItem(k)}catch{return null}}, set(k,v){try{localStorage.setItem(k,v)}catch{}} };
+function pickLang(){ const s=store.get("dispo.lang"); if (s&&I18N[s]) return s; for (const l of (navigator.languages||[navigator.language||"fr"])){ const k=String(l).slice(0,2).toLowerCase(); if (I18N[k]) return k; } return "fr"; }
+let LANG = pickLang();
+const t = (k, v={}) => { let s = (I18N[LANG][k] ?? I18N.fr[k] ?? k); if (typeof s!=="string") return s; for (const [a,b] of Object.entries(v)) s=s.split("{"+a+"}").join(b); return s; };
+const actL = k => I18N[LANG].acts[k] || I18N[LANG].acts.autre;
+const actK = k => ACT_KEYS.includes(k) ? k : "autre";
+const icon = (k, cls="ico") => `<svg class="${cls}"><use href="#i-${esc(k)}"/></svg>`;
+const badge = k => `<span class="badge" style="${wv(actK(k))}">${icon(actK(k))}</span>`;
+const flouter = (lat,lng) => ({ lat:+(Math.round(lat/GRID)*GRID).toFixed(4), lng:+(Math.round(lng/GRID)*GRID).toFixed(4) });
+const rad = d => d*Math.PI/180;
+function haversine(a,b,c,d){ const R=6371, x=Math.sin(rad(c-a)/2)**2 + Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2; return 2*R*Math.asin(Math.sqrt(x)); }
+function cap(a,b,c,d){ const y=Math.sin(rad(d-b))*Math.cos(rad(c)), x=Math.cos(rad(a))*Math.sin(rad(c))-Math.sin(rad(a))*Math.cos(rad(c))*Math.cos(rad(d-b)); return (Math.atan2(y,x)*180/Math.PI+360)%360; }
+const DIRS = ["N","NE","E","SE","S","SO","O","NO"]; // codes renvoyés par le serveur
+const dirOf = deg => DIRS[Math.floor(((deg+22.5)%360)/45)];
+const dirL = d => I18N[LANG].dirs[Math.max(0,DIRS.indexOf(d))];
+const num = n => new Intl.NumberFormat(LANG).format(n);
+function reste(iso){ const m=Math.round((new Date(iso)-Date.now())/60000); if (m<=0) return t("ended"); if (m<60) return t("left_m",{m}); const h=Math.floor(m/60), r=m%60; return t("left_h",{h,m:r?String(r).padStart(2,"0"):""}); }
+const distTxt = d => Number(d)<=0.5 ? t("lt1") : t("dist",{d:new Intl.NumberFormat(LANG).format(Number(d))});
+const heure = iso => new Date(iso).toLocaleTimeString(LANG,{hour:"2-digit",minute:"2-digit"});
+const dateC = iso => new Date(iso).toLocaleDateString(LANG,{day:"numeric",month:"short"});
+const errTxt = e => (e && e.message) ? e.message : t("t_err");
+function toast(s){ const el=$("#toast"); el.textContent=s; el.classList.add("on"); clearTimeout(toast.k); toast.k=setTimeout(()=>el.classList.remove("on"),2800); }
+
+/* ================= MODE DÉMO ================= */
+function makeDemoApi(){
+  const ME="moi", A=[], D=[], M=[], C=[], L=[], blocked=new Set(); let seq=1, seeded=false;
+  const id=()=>"d"+(seq++), now=()=>new Date().toISOString(), ago=m=>new Date(Date.now()-m*60000).toISOString();
+  const emit=(k,p)=>setTimeout(()=>L.forEach(f=>f(k,p)),0);
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+  const NOMS=["Léa","Malik","Inès","Tom","Sofia","Yanis","Camille","Hugo","Nora","Jules","Zoé","Lina","Sacha","Rayan","Maëlle"];
+  const TXT={course:"Footing tranquille de 8 km, allure 6 min/km",balade:"Grande balade au bord de l'eau avant le coucher du soleil",cafe:"Un café en terrasse ?",papote:"Envie de papoter un moment sur un banc",verre:"Un verre après le boulot ?",fete:"Petite fête entre amis ce soir, on cherche du monde",danse:"Soirée salsa ce soir, qui vient ?",shopping:"Je cherche une veste, avis bienvenus",resto:"Envie de ramen ce soir",visite:"Je découvre le quartier, qui me montre les coins sympas ?",roller:"Roller sur les quais, niveau débutant",muscu:"Séance muscu à la salle, binôme bienvenu",dessin:"Croquis au parc, carnet en main",musique:"Jam guitare, ramène ton instrument",autre:"Expo photo à la médiathèque"};
+  const REP=["Super ! On se retrouve où ?","Ça marche","Je peux être là dans 20 min","Parfait, à tout à l'heure !","Je porterai une veste rouge"];
+  C.push({id:id(),user:"c1",pseudo:"Camille",texte:"Super idée ! J'ai trouvé une partenaire de footing en 10 minutes.",created_at:ago(60*26)},
+         {id:id(),user:"c2",pseudo:"Yanis",texte:"Ce serait top de pouvoir choisir plusieurs activités à la fois.",created_at:ago(60*5)},
+         {id:id(),user:"c3",pseudo:"Nora",texte:"Simple et rassurant, j'aime bien que la position soit floutée.",created_at:ago(40)});
+  function seed(lat,lng){ seeded=true; NOMS.forEach((n,i)=>{ const d=.3+Math.random()*(KM+1), b=rad(Math.random()*360); const p={lat:lat+d/111.32*Math.cos(b), lng:lng+d/(111.32*Math.cos(rad(lat)))*Math.sin(b)}; const k=ACT_KEYS[i%ACT_KEYS.length]; const f=flouter(p.lat,p.lng); A.push({id:id(),user:"bot"+i,pseudo:n,activite:k,message:TXT[k],lat:f.lat,lng:f.lng,expires_at:new Date(Date.now()+(20+Math.random()*160)*60000).toISOString()}); }); }
+  const otherOf=d=>d.from===ME?d.to:d.from;
+  const alive=a=>new Date(a.expires_at)>Date.now();
+  const api={
+    async nearby(lat,lng){ if(!seeded) seed(lat,lng); return A.filter(a=>a.user!==ME&&alive(a)&&!blocked.has(a.user)).map(a=>{ const d=haversine(lat,lng,a.lat,a.lng); return {id:a.id,pseudo:a.pseudo,activite:a.activite,message:a.message,expires_at:a.expires_at,distance_km:Math.max(.5,Math.round(d*2)/2),direction:dirOf(cap(lat,lng,a.lat,a.lng)),_d:d}; }).filter(a=>a._d<=KM).sort((x,y)=>x._d-y._d); },
+    async mine(){ return A.filter(a=>a.user===ME&&alive(a)).pop()||null; },
+    async publish(o){ A.forEach(a=>{ if(a.user===ME&&alive(a)) a.expires_at=now(); }); const a={id:id(),user:ME,pseudo:o.pseudo,activite:o.activite,message:o.message,lat:o.lat,lng:o.lng,expires_at:new Date(Date.now()+o.duree*60000).toISOString()}; A.push(a);
+      setTimeout(()=>{ if(!alive(a)) return; D.push({id:id(),annonce_id:a.id,from:"inv"+seq,to:ME,pseudo:pick(NOMS),message:pick(["Partante ! Je suis à 10 min","Je suis dans le coin, ça te dit ?","Avec plaisir si c'est toujours d'actualité"]),statut:"en_attente",created_at:now()}); emit("demandes"); },6000);
+      return a.id; },
+    async retire(){ A.forEach(a=>{ if(a.user===ME&&alive(a)) a.expires_at=now(); }); },
+    async request(aid,pseudo,message){ let d=D.find(x=>x.annonce_id===aid&&x.from===ME); if(d) return d.id; const a=A.find(x=>x.id===aid); if(!a||!alive(a)) throw new Error(t("t_err"));
+      d={id:id(),annonce_id:aid,from:ME,to:a.user,pseudo,message,statut:"en_attente",created_at:now()}; D.push(d); emit("demandes");
+      setTimeout(()=>{ d.statut=Math.random()<.8?"acceptee":"refusee"; emit("demandes"); if(d.statut==="acceptee") setTimeout(()=>{ M.push({id:id(),demande_id:d.id,user:a.user,contenu:pick(["Salut ! Avec plaisir","Hello ! Tu es dispo quand ?","Cool, je suis pas loin du centre"]),created_at:now()}); emit("message",d.id); },1500); },2500);
+      return d.id; },
+    async respond(did,ok){ const d=D.find(x=>x.id===did); if(!d||d.to!==ME||d.statut!=="en_attente") return; d.statut=ok?"acceptee":"refusee"; emit("demandes"); if(ok) setTimeout(()=>{ M.push({id:id(),demande_id:d.id,user:d.from,contenu:"Génial ! On se retrouve où ?",created_at:now()}); emit("message",d.id); },1800); },
+    async convs(){ return D.filter(d=>(d.to===ME||d.from===ME)&&!blocked.has(otherOf(d))).map(d=>{ const a=A.find(x=>x.id===d.annonce_id); const recue=d.to===ME; return {id:d.id,annonce_id:d.annonce_id,sens:recue?"recue":"envoyee",statut:d.statut,pseudo_autre:recue?d.pseudo:a.pseudo,activite:a.activite,message:d.message,created_at:d.created_at,annonce_active:alive(a)}; }).reverse(); },
+    async messages(did){ return M.filter(m=>m.demande_id===did).map(m=>({id:m.id,mine:m.user===ME,contenu:m.contenu,created_at:m.created_at})); },
+    async send(did,txt){ const d=D.find(x=>x.id===did); if(!d||d.statut!=="acceptee") throw new Error(t("t_err")); M.push({id:id(),demande_id:did,user:ME,contenu:txt,created_at:now()}); emit("message",did); setTimeout(()=>{ M.push({id:id(),demande_id:did,user:otherOf(d),contenu:pick(REP),created_at:now()}); emit("message",did); },2000); },
+    async block(did,aid){ let u=null; if(did){ const d=D.find(x=>x.id===did); u=d&&otherOf(d); } else if(aid){ u=A.find(a=>a.id===aid)?.user; } if(u){ blocked.add(u); D.forEach(d=>{ if(otherOf(d)===u) d.statut="refusee"; }); } emit("demandes"); },
+    async report(did,aid){ await api.block(did,aid); },
+    async stats(){ return 1248 + (C.some(c=>c.user===ME)?1:0); },
+    async comments(){ return C.slice().reverse().map(c=>({id:c.id,pseudo:c.pseudo,texte:c.texte,created_at:c.created_at,mine:c.user===ME})); },
+    async addComment(pseudo,texte){ C.push({id:id(),user:ME,pseudo,texte,created_at:now()}); },
+    async delComment(cid){ const i=C.findIndex(c=>c.id===cid&&c.user===ME); if(i>=0) C.splice(i,1); },
+    async reportComment(cid){ const i=C.findIndex(c=>c.id===cid); if(i>=0) C.splice(i,1); },
+    on(f){ L.push(f); }
+  };
+  return api;
+}
+
+/* ================= SUPABASE ================= */
+async function makeSupabaseApi(){
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  const sb = createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+  let { data:{ session } } = await sb.auth.getSession();
+  if (!session){ const { data, error } = await sb.auth.signInAnonymously(); if (error) throw error; session = data.session; }
+  const uid = session.user.id, L=[];
+  const emit=(k,p)=>L.forEach(f=>f(k,p));
+  const rpc = async (fn,args={}) => { const { data, error } = await sb.rpc(fn,args); if (error) throw error; return data; };
+  sb.channel("dispo")
+    .on("postgres_changes",{event:"*",schema:"public",table:"demandes"},()=>emit("demandes"))
+    .on("postgres_changes",{event:"INSERT",schema:"public",table:"messages"},p=>emit("message",p.new.demande_id))
+    .subscribe();
+  return {
+    nearby:(lat,lng)=>rpc("annonces_proches",{p_lat:lat,p_lng:lng,p_rayon_km:KM}),
+    async mine(){ const { data, error } = await sb.from("annonces").select("id,pseudo,activite,message,expires_at").gt("expires_at",new Date().toISOString()).order("created_at",{ascending:false}).limit(1); if (error) throw error; return data[0]||null; },
+    publish:o=>rpc("publier_annonce",{p_pseudo:o.pseudo,p_activite:o.activite,p_message:o.message,p_duree_min:o.duree,p_lat:o.lat,p_lng:o.lng}),
+    retire:()=>rpc("retirer_annonce"),
+    request:(aid,pseudo,message)=>rpc("envoyer_demande",{p_annonce:aid,p_pseudo:pseudo,p_message:message}),
+    respond:(did,ok)=>rpc("repondre_demande",{p_demande:did,p_accepter:ok}),
+    convs:()=>rpc("mes_conversations"),
+    async messages(did){ const { data, error } = await sb.from("messages").select("id,user_id,contenu,created_at").eq("demande_id",did).order("created_at"); if (error) throw error; return data.map(m=>({id:m.id,mine:m.user_id===uid,contenu:m.contenu,created_at:m.created_at})); },
+    async send(did,txt){ const { error } = await sb.from("messages").insert({demande_id:did,contenu:txt}); if (error) throw error; },
+    block:(did,aid)=>rpc("bloquer",{p_demande:did||null,p_annonce:aid||null}),
+    report:(did,aid,raison)=>rpc("signaler",{p_demande:did||null,p_annonce:aid||null,p_raison:raison}),
+    stats:()=>rpc("nb_utilisateurs"),
+    async comments(){ const { data, error } = await sb.from("commentaires").select("id,user_id,pseudo,texte,created_at").order("created_at",{ascending:false}).limit(100); if (error) throw error; return data.map(c=>({...c,mine:c.user_id===uid})); },
+    addComment:(pseudo,texte)=>rpc("publier_commentaire",{p_pseudo:pseudo,p_texte:texte}),
+    async delComment(cid){ const { error } = await sb.from("commentaires").delete().eq("id",cid); if (error) throw error; },
+    reportComment:cid=>rpc("signaler_commentaire",{p_id:cid}),
+    on(f){ L.push(f); }
+  };
+}
+
+/* ================= ÉTAT ================= */
+const S = { pseudo:store.get("dispo.pseudo")||"", geoWanted:store.get("dispo.geo")==="1", geo:"off", pos:null, filtre:"tous", annonces:[], mine:null, convs:[], comments:[], users:null, chatId:null, unread:new Set(), view:"autour", choix:{activite:"cafe",duree:60,message:""} };
+let api, watchId=null;
+
+/* ================= TEXTES FIXES ================= */
+function applyStatic(){
+  document.documentElement.lang=LANG;
+  $("#brandSub").textContent=t("brand_sub",{km:KM});
+  $("#langTxt").textContent=LANG.toUpperCase();
+  $("#langSel").innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}" ${k===LANG?"selected":""}>${v}</option>`).join("");
+  document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));
+  $("#demoBar").textContent=t("demo_bar");
+  $("#radarTitle").textContent=t("around");
+  $("#safety").textContent=t("safety");
+  $("#msgIn").placeholder=t("chat_ph"); $("#msgIn").setAttribute("aria-label",t("chat_ph"));
+  $("#sendBtn").setAttribute("aria-label",t("send")); $("#chatBack").setAttribute("aria-label",t("back")); $("#chatReport").setAttribute("aria-label",t("report"));
+  $("#installTxt").textContent=t("install"); $("#iosHint").textContent=t("ios");
+  setGeo(S.geo); renderFooter();
+}
+function setLang(l){ if (!I18N[l]) return; LANG=l; store.set("dispo.lang",l); applyStatic(); renderAll(); }
+$("#langSel").addEventListener("change",e=>setLang(e.target.value));
+
+/* ================= GÉOLOCALISATION (seulement appli ouverte) ================= */
+const GEO_KEY = {off:"geo_off",recherche:"geo_search",active:"geo_active",pause:"geo_pause",refusee:"geo_refused",erreur:"geo_error",demo:"geo_demo"};
+function setGeo(s){ S.geo=s; const b=$("#geoBtn"); b.dataset.s=s; $("#geoTxt").textContent=t(GEO_KEY[s]); b.setAttribute("aria-label",t(GEO_KEY[s])); }
+function geoStart(){
+  if (!("geolocation" in navigator)) { setGeo("erreur"); renderAutour(); return; }
+  if (watchId!==null) return;
+  setGeo("recherche");
+  watchId = navigator.geolocation.watchPosition(onPos, onPosErr, {enableHighAccuracy:false, maximumAge:60000, timeout:20000});
+}
+function geoStop(){ if (watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; } if (S.geo==="active"||S.geo==="recherche") setGeo("pause"); }
+function onPos(p){ const f=flouter(p.coords.latitude,p.coords.longitude); const moved=!S.pos||f.lat!==S.pos.lat||f.lng!==S.pos.lng; S.pos=f; setGeo("active"); if (moved){ refreshNearby(); renderDispo(); } }
+function onPosErr(e){ if (watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; } setGeo(e.code===1?"refusee":"erreur"); renderAutour(); }
+function demoPos(){ S.pos=flouter(48.8566,2.3522); setGeo("demo"); refreshNearby(); renderDispo(); }
+$("#geoBtn").addEventListener("click",()=>{
+  if (S.geo==="active"||S.geo==="recherche"){ S.geoWanted=false; store.set("dispo.geo","0"); geoStop(); setGeo("off"); return; }
+  S.geoWanted=true; store.set("dispo.geo","1"); geoStart();
+});
+document.addEventListener("visibilitychange",()=>{
+  if (document.visibilityState==="visible"){ if (S.geoWanted) geoStart(); refreshAll(); }
+  else geoStop(); // l'appli passe en arrière-plan : on coupe le GPS
+});
+window.addEventListener("pagehide",geoStop);
+
+/* ================= RENDU : AUTOUR ================= */
+const hexPts=(x,y,r)=>[0,60,120,180,240,300].map(a=>`${(x+r*Math.cos(rad(a))).toFixed(1)},${(y+r*Math.sin(rad(a))).toFixed(1)}`).join(" ");
+function hashAngle(s){ let h=0; for (const c of String(s)) h=(h*31+c.charCodeAt(0))|0; return (Math.abs(h)%31)-15; }
+function drawRadar(list){
+  const C=150, R=118;
+  let h="";
+  for (let i=0;i<72;i++){ const a=rad(i*5), L=i%18===0?9:i%6===0?6:3, cls=i%6===0?"tk tk2":"tk"; h+=`<line class="${cls}" x1="${C+(R+3)*Math.sin(a)}" y1="${C-(R+3)*Math.cos(a)}" x2="${C+(R+3+L)*Math.sin(a)}" y2="${C-(R+3+L)*Math.cos(a)}"/>`; }
+  for (let k=1;k<=KM;k++){ const r=R*k/KM; h+=`<circle class="rg${k===KM?" out":""}" cx="${C}" cy="${C}" r="${r}"/><text class="lb" x="${C+r*Math.sin(rad(152))+5}" y="${C-r*Math.cos(rad(152))+11}">${k} km</text>`; }
+  h+=`<line class="cr" x1="${C-R}" y1="${C}" x2="${C+R}" y2="${C}"/><line class="cr" x1="${C}" y1="${C-R}" x2="${C}" y2="${C+R}"/>`;
+  h+=`<g class="sweep"><path class="trail" d="M${C} ${C} L${C+R*Math.sin(rad(-35))} ${C-R*Math.cos(rad(-35))} A${R} ${R} 0 0 1 ${C} ${C-R} Z"/><line class="beam" x1="${C}" y1="${C}" x2="${C}" y2="${C-R}"/></g>`;
+  const cd=I18N[LANG].dirs; [[0,cd[0]],[90,cd[2]],[180,cd[4]],[270,cd[6]]].forEach(([d,s])=>{ const a=rad(d); h+=`<text class="lb" text-anchor="middle" x="${C+(R+22)*Math.sin(a)}" y="${C-(R+22)*Math.cos(a)+3.5}">${s}</text>`; });
+  const placed=[];
+  list.forEach(a=>{ const k=actK(a.activite);
+    let deg=DIRS.indexOf(a.direction)*45+hashAngle(a.id), r=Math.max(40, Math.min(R-14, R*Number(a.distance_km)/KM + hashAngle(a.id+"r")/2)), x, y;
+    for (let i=0;i<14;i++){ const ang=rad(deg+(i%2?1:-1)*Math.ceil(i/2)*13); x=C+r*Math.sin(ang); y=C-r*Math.cos(ang); if (!placed.some(q=>Math.hypot(q[0]-x,q[1]-y)<30)) break; if (i===13){ r=Math.min(R-14,r+16); x=C+r*Math.sin(rad(deg)); y=C-r*Math.cos(rad(deg)); } }
+    placed.push([x,y]);
+    h+=`<g class="dot" style="${wv(k)}" data-id="${esc(a.id)}" tabindex="0" role="button" aria-label="${esc(a.pseudo)}, ${esc(actL(k))}"><circle class="halo" cx="${x}" cy="${y}" r="15" style="animation-delay:${(Math.abs(hashAngle(a.id))%10)/4}s"/><ellipse class="b" cx="${x}" cy="${y}" rx="15" ry="14"/><use class="di" href="#i-${k}" x="${x-7.5}" y="${y-7}" width="15" height="15"/><ellipse class="hl" cx="${x-6}" cy="${y-8}" rx="4.2" ry="2.3" transform="rotate(-28 ${x-6} ${y-8})"/><circle class="hl" cx="${x+7}" cy="${y+7}" r="1.4" opacity=".6"/></g>`; });
+  h+=`<circle class="halo" cx="${C}" cy="${C}" r="9"/><circle class="ctr" cx="${C}" cy="${C}" r="4"/>`;
+  $("#radarSvg").innerHTML=h;
+  $("#radarSvg").setAttribute("aria-label",t("around"));
+  $("#radarCount").textContent = list.length===0 ? t("count0") : list.length===1 ? t("count1") : t("countN",{n:list.length});
+}
+function renderFiltres(){
+  const ks=["tous",...ACT_KEYS];
+  $("#filtres").innerHTML=ks.map(k=>`<button class="chip" data-f="${k}" aria-pressed="${S.filtre===k}" style="${k==="tous"?"":wv(k)}">${k==="tous"?esc(t("all")):icon(k)+esc(actL(k))}</button>`).join("");
+}
+function sentFor(aid){ return S.convs.find(c=>c.annonce_id===aid&&c.sens==="envoyee"); }
+function renderAutour(){
+  renderFiltres();
+  const liste=$("#liste");
+  if (!S.pos){
+    $("#radar").classList.add("hidden");
+    const refus=S.geo==="refusee", err=S.geo==="erreur";
+    liste.innerHTML=`<div class="empty"><h2>${esc(t("nopos_t"))}</h2><p>${esc(refus?t("nopos_refused"):err?t("nopos_error"):t("nopos",{km:KM}))}</p>
+      ${refus||err?"":`<button class="btn" data-act="geo">${esc(t("btn_geo"))}</button>`}
+      ${DEMO?`<br><button class="btn ghost" data-act="demopos">${esc(t("btn_demo"))}</button>`:""}</div>`;
+    return;
+  }
+  $("#radar").classList.remove("hidden");
+  const list=S.annonces.filter(a=>S.filtre==="tous"||a.activite===S.filtre);
+  drawRadar(list);
+  if (!list.length){ liste.innerHTML=`<div class="empty"><h2>${esc(t("empty_t"))}</h2><p>${esc(t("empty"))}</p><button class="btn" data-go="dispo">${esc(t("btn_free"))}</button></div>`; return; }
+  liste.innerHTML=list.map(a=>{ const c=sentFor(a.id);
+    const btn=!c?`<button class="btn small" data-req="${esc(a.id)}">${esc(t("join"))}</button>`
+      :c.statut==="acceptee"?`<button class="btn small" data-open="${esc(c.id)}">${esc(t("open_chat"))}</button>`
+      :`<button class="btn small ghost" disabled>${esc(c.statut==="refusee"?t("no"):t("sent"))}</button>`;
+    return `<article class="card box" id="c-${esc(a.id)}" style="${wv(actK(a.activite))}">${badge(a.activite)}<div><span class="tag mono">${esc(actL(a.activite))}</span><h3>${esc(a.pseudo)}</h3>
+      <div class="meta"><b>${esc(distTxt(a.distance_km))}</b><span>${esc(t("dir",{d:dirL(a.direction)}))}</span><span>${esc(reste(a.expires_at))}</span></div>
+      ${a.message?`<p>${esc(a.message)}</p>`:""}<div class="row">${btn}<button class="linkbtn" data-rep-a="${esc(a.id)}">${icon("flag")}${esc(t("report"))}</button></div></div></article>`; }).join("");
+}
+
+/* ================= RENDU : JE SUIS DISPO ================= */
+function renderDispo(){
+  const v=$("#v-dispo");
+  if (S.mine){ const m=S.mine; const n=S.convs.filter(c=>c.sens==="recue"&&c.statut==="en_attente").length;
+    v.innerHTML=`<div class="mine" style="${wv(actK(m.activite))}">${badge(m.activite)}<h2>${esc(t("mine_t",{a:actL(m.activite).toLowerCase()}))}</h2><div class="meta"><b>${esc(reste(m.expires_at))}</b><span>${esc(t("mine_vis",{km:KM}))}</span></div>${m.message?`<p>« ${esc(m.message)} »</p>`:""}
+      <div class="row" style="margin-top:16px">${n?`<button class="btn small" data-go="messages">${esc(n>1?t("mine_reqN",{n}):t("mine_req1"))}</button>`:""}<button class="btn small ghost" data-act="retire">${esc(t("withdraw"))}</button></div></div>
+      <p class="note" style="margin-top:12px">${esc(t("mine_note"))}</p>`;
+    return; }
+  v.innerHTML=`<h2>${esc(t("form_t"))}</h2><p class="sub">${esc(t("form_sub",{km:KM}))}</p>
+    <div class="acts">${ACT_KEYS.map(k=>`<button class="act box" data-a="${k}" aria-pressed="${S.choix.activite===k}" style="${wv(k)}">${badge(k)}${esc(actL(k))}</button>`).join("")}</div>
+    <label class="lbl" for="msgAnn">${esc(t("msg_l"))}</label>
+    <textarea id="msgAnn" maxlength="140" placeholder="${esc(t("msg_ph"))}">${esc(S.choix.message)}</textarea>
+    <div class="count"><span id="cnt">${S.choix.message.length}</span>/140</div>
+    <label class="lbl">${esc(t("dur_l"))}</label>
+    <div class="durees">${DUREES.map(([m,s])=>`<button class="chip mono" data-d="${m}" aria-pressed="${S.choix.duree===m}">${s}</button>`).join("")}</div>
+    <p class="note">${esc(t("form_note"))}</p>
+    <button class="btn" style="width:100%" data-act="publish" ${S.pos?"":"disabled"}>${esc(S.pos?t("publish"):t("need_geo"))}</button>`;
+}
+
+/* ================= RENDU : MESSAGES ================= */
+function convRow(c){
+  if (c.sens==="recue"&&c.statut==="en_attente")
+    return `<div class="card box" style="${wv(actK(c.activite))}">${badge(c.activite)}<div><span class="tag mono">${esc(actL(c.activite))} · ${esc(heure(c.created_at))}</span><h3>${esc(t("wants",{p:c.pseudo_autre}))}</h3>${c.message?`<p style="margin-top:6px">« ${esc(c.message)} »</p>`:""}
+      <div class="row" style="margin-top:8px"><button class="btn small" data-ok="${esc(c.id)}">${esc(t("accept"))}</button><button class="btn small ghost" data-no="${esc(c.id)}">${esc(t("refuse"))}</button><button class="linkbtn" data-rep-d="${esc(c.id)}">${icon("flag")}${esc(t("report"))}</button></div></div></div>`;
+  const st=c.statut==="acceptee"?`<span class="pill ok">${esc(t("st_open"))}</span>`:c.statut==="refusee"?`<span class="pill">${esc(t("st_refused"))}</span>`:`<span class="pill">${esc(t("st_wait"))}</span>`;
+  return `<button class="conv box" ${c.statut==="acceptee"?`data-open="${esc(c.id)}"`:"disabled"}>${badge(c.activite)}<span class="txt"><b>${esc(c.pseudo_autre)}</b><span>${esc(actL(c.activite))} · ${esc(c.sens==="recue"?t("r_recv"):t("r_yours"))}</span></span>${S.unread.has(c.id)?`<span class="dotn"></span>`:""}${st}</button>`;
+}
+function renderMessages(){
+  const v=$("#v-messages");
+  if (!S.convs.length){ v.innerHTML=`<div class="empty"><h2>${esc(t("msgs_empty_t"))}</h2><p>${esc(t("msgs_empty"))}</p></div>`; return; }
+  const att=S.convs.filter(c=>c.sens==="recue"&&c.statut==="en_attente"), autres=S.convs.filter(c=>!att.includes(c));
+  v.innerHTML=(att.length?`<div class="sect">${esc(t("s_received"))}</div>`+att.map(convRow).join(""):"")+(autres.length?`<div class="sect">${esc(t("s_convs"))}</div>`+autres.map(convRow).join(""):"");
+}
+function updateBadges(){ const n=S.convs.filter(c=>c.sens==="recue"&&c.statut==="en_attente").length+S.unread.size; const b=$("#badgeMsg"); b.textContent=n; b.classList.toggle("hidden",!n); }
+
+/* ================= RENDU : AVIS ================= */
+function renderAvis(){
+  const v=$("#v-avis"), draft=$("#avIn")?.value ?? (S.avDraft||"");
+  v.innerHTML=`<h2>${esc(t("av_t"))}</h2><p class="sub">${esc(t("av_sub"))}</p>
+    <textarea id="avIn" maxlength="500" placeholder="${esc(t("av_ph"))}" aria-label="${esc(t("av_t"))}">${esc(draft)}</textarea>
+    <div class="count"><span id="avCnt">${draft.length}</span>/500</div>
+    <button class="btn" style="width:100%;margin-bottom:20px" data-act="avis">${esc(t("av_send"))}</button>
+    ${S.comments.length?S.comments.map(c=>`<article class="com box"><header><b>${esc(c.pseudo)}${c.mine?`<span class="you">${esc(t("av_you"))}</span>`:""}</b><time>${esc(dateC(c.created_at))}</time></header><p>${esc(c.texte)}</p>
+      <div class="row">${c.mine?`<button class="linkbtn" data-cdel="${esc(c.id)}">${esc(t("av_del"))}</button>`:`<button class="linkbtn" data-crep="${esc(c.id)}">${icon("flag")}${esc(t("report"))}</button>`}</div></article>`).join("")
+      :`<div class="empty"><p>${esc(t("av_empty"))}</p></div>`}`;
+}
+function renderFooter(){
+  const n=S.users; $("#nbUsers").textContent = n==null ? "—" : num(n);
+  $("#nbUsersTxt").textContent = n===1 ? t("users1") : t("users");
+}
+function renderAll(){ renderAutour(); renderDispo(); renderMessages(); renderAvis(); renderFooter(); updateBadges(); if (S.chatId) loadChat(); }
+
+/* ================= CHAT ================= */
+async function openChat(id){ S.chatId=id; S.unread.delete(id); updateBadges(); renderMessages(); const ch=$("#chat"); ch.classList.add("open"); ch.setAttribute("aria-hidden","false"); await loadChat(); }
+function closeChat(){ S.chatId=null; const ch=$("#chat"); ch.classList.remove("open"); ch.setAttribute("aria-hidden","true"); }
+async function loadChat(){
+  const c=S.convs.find(x=>x.id===S.chatId); if (!c) return closeChat();
+  $("#chatName").textContent=c.pseudo_autre; $("#chatSub").textContent=actL(c.activite); $("#chatBadge").innerHTML=badge(c.activite);
+  try{ const ms=await api.messages(c.id); const box=$("#msgs");
+    box.innerHTML=ms.length?ms.map(m=>`<div class="m ${m.mine?"me":""}">${esc(m.contenu)}<time>${esc(heure(m.created_at))}</time></div>`).join(""):`<div class="empty">${esc(t("chat_empty"))}</div>`;
+    box.scrollTop=box.scrollHeight; }catch(e){ toast(errTxt(e)); }
+}
+$("#chatBack").addEventListener("click",closeChat);
+$("#chatReport").addEventListener("click",()=>S.chatId&&reportFlow(S.chatId,null));
+$("#compose").addEventListener("submit",async e=>{ e.preventDefault(); const s=$("#msgIn").value.trim(); if (!s||!S.chatId) return; $("#msgIn").value=""; try{ await api.send(S.chatId,s); if (DEMO) loadChat(); }catch(err){ toast(errTxt(err)); } });
+
+/* ================= MODALES ================= */
+function openModal(html){ $("#modalBox").innerHTML=html; $("#modal").classList.remove("hidden"); }
+function closeModal(){ $("#modal").classList.add("hidden"); }
+$("#modal").addEventListener("click",e=>{ if (e.target.id==="modal"&&store.get("dispo.ok")) closeModal(); });
+function onboarding(){
+  openModal(`<h2>${esc(t("ob_t"))}</h2><p>${esc(t("ob"))}</p>
+    <label class="lbl">${esc(t("ob_lang"))}</label><div class="langs">${Object.entries(LANGS).map(([k,v])=>`<button class="chip" data-lang="${k}" aria-pressed="${k===LANG}">${v}</button>`).join("")}</div>
+    <label class="lbl" for="obP">${esc(t("ob_pseudo"))}</label><input type="text" id="obP" maxlength="24" placeholder="${esc(t("ob_ph"))}" value="${esc(S.pseudo)}" style="margin-bottom:14px">
+    <label class="check"><input type="checkbox" id="ob18">${esc(t("ob_18"))}</label>
+    <label class="check"><input type="checkbox" id="obGeo">${esc(t("ob_geo"))}</label>
+    <button class="btn" style="width:100%" id="obGo">${esc(t("ob_go"))}</button>`);
+  $("#obGo").addEventListener("click",()=>{ const p=$("#obP").value.trim();
+    if (p.length<2) return toast(t("t_pseudo"));
+    if (!$("#ob18").checked) return toast(t("t_age"));
+    S.pseudo=p; store.set("dispo.pseudo",p); store.set("dispo.ok","1"); closeModal();
+    if ($("#obGeo").checked){ S.geoWanted=true; store.set("dispo.geo","1"); geoStart(); } });
+}
+function requestFlow(aid){
+  const a=S.annonces.find(x=>x.id===aid); if (!a) return;
+  openModal(`<h2>${esc(t("rq_t",{p:a.pseudo}))}</h2><p class="mono">${esc(actL(a.activite))} · ${esc(distTxt(a.distance_km))}</p>
+    <label class="lbl" for="rqM">${esc(t("msg_l"))}</label><textarea id="rqM" maxlength="140" placeholder="${esc(t("rq_ph"))}"></textarea>
+    <div class="row" style="margin-top:14px"><button class="btn" id="rqGo">${esc(t("rq_send"))}</button><button class="btn ghost" id="rqX">${esc(t("cancel"))}</button></div>`);
+  $("#rqX").addEventListener("click",closeModal);
+  $("#rqGo").addEventListener("click",async()=>{ try{ await api.request(aid,S.pseudo,$("#rqM").value.trim()); closeModal(); toast(t("t_sent")); await refreshConvs(); }catch(e){ toast(errTxt(e)); } });
+}
+function reportFlow(did,aid){
+  openModal(`<h2>${esc(t("rp_t"))}</h2><p>${esc(t("rp"))}</p>
+    <div class="reasons">${t("reasons").map(r=>`<button class="btn ghost" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>
+    <div class="row"><button class="btn small" id="blkOnly">${esc(t("block_only"))}</button><button class="btn small ghost" id="repX">${esc(t("cancel"))}</button></div>`);
+  $("#repX").addEventListener("click",closeModal);
+  $("#blkOnly").addEventListener("click",async()=>{ try{ await api.block(did,aid); done(t("t_blocked")); }catch(e){ toast(errTxt(e)); } });
+  $("#modalBox").querySelectorAll("[data-r]").forEach(b=>b.addEventListener("click",async()=>{ try{ await api.report(did,aid,b.dataset.r); done(t("t_reported")); }catch(e){ toast(errTxt(e)); } }));
+  async function done(s){ closeModal(); closeChat(); toast(s); await refreshAll(); }
+}
+
+/* ================= ACTIONS ================= */
+function go(v){ S.view=v; document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v)); document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.v===v)); window.scrollTo(0,0); if (v==="messages") renderMessages(); if (v==="avis") refreshComments(); }
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("button, .dot"); if (!el) return;
+  const d=el.dataset;
+  try{
+    if (d.lang){ setLang(d.lang); const p=$("#obP")?.value||"", a=$("#ob18")?.checked, g=$("#obGeo")?.checked; onboarding(); $("#obP").value=p; $("#ob18").checked=!!a; $("#obGeo").checked=!!g; }
+    else if (d.go) go(d.go);
+    else if (d.f){ S.filtre=d.f; renderAutour(); }
+    else if (d.a){ S.choix.activite=d.a; renderDispo(); }
+    else if (d.d){ S.choix.duree=+d.d; renderDispo(); }
+    else if (d.req) requestFlow(d.req);
+    else if (d.open) openChat(d.open);
+    else if (d.ok){ await api.respond(d.ok,true); toast(t("t_accepted")); await refreshConvs(); }
+    else if (d.no){ await api.respond(d.no,false); await refreshConvs(); }
+    else if (d.repA) reportFlow(null,d.repA);
+    else if (d.repD) reportFlow(d.repD,null);
+    else if (d.cdel){ await api.delComment(isNaN(+d.cdel)?d.cdel:+d.cdel); toast(t("t_av_del")); await refreshComments(); }
+    else if (d.crep){ await api.reportComment(isNaN(+d.crep)?d.crep:+d.crep); toast(t("t_av_rep")); await refreshComments(); }
+    else if (el.classList.contains("dot")){ const c=$("#c-"+CSS.escape(el.dataset.id)); if (c){ c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.add("flash"); setTimeout(()=>c.classList.remove("flash"),1200); } }
+    else if (d.act==="geo"){ S.geoWanted=true; store.set("dispo.geo","1"); geoStart(); }
+    else if (d.act==="demopos") demoPos();
+    else if (d.act==="retire"){ await api.retire(); toast(t("t_withdrawn")); await refreshMine(); }
+    else if (d.act==="avis"){
+      if (!S.pseudo) return onboarding();
+      const s=($("#avIn")?.value||"").trim(); if (s.length<3) return toast(t("t_av_short"));
+      await api.addComment(S.pseudo,s); $("#avIn").value=""; S.avDraft=""; toast(t("t_av_ok")); await refreshComments(); refreshStats();
+    }
+    else if (d.act==="publish"){
+      if (!S.pseudo) return onboarding();
+      if (!S.pos) return toast(t("t_need_geo"));
+      await api.publish({pseudo:S.pseudo,activite:S.choix.activite,message:S.choix.message.trim(),duree:S.choix.duree,lat:S.pos.lat,lng:S.pos.lng});
+      S.choix.message=""; toast(t("t_published")); await refreshMine();
+    }
+  }catch(err){ toast(errTxt(err)); }
+});
+document.addEventListener("input",e=>{
+  if (e.target.id==="msgAnn"){ S.choix.message=e.target.value; const c=$("#cnt"); if (c) c.textContent=e.target.value.length; }
+  if (e.target.id==="avIn"){ S.avDraft=e.target.value; const c=$("#avCnt"); if (c) c.textContent=e.target.value.length; }
+});
+
+/* ================= INSTALLATION (PWA) ================= */
+let installEvt=null;
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); installEvt=e; $("#installBtn").classList.remove("hidden"); });
+$("#installBtn").addEventListener("click",async()=>{ if (!installEvt) return; installEvt.prompt(); try{ await installEvt.userChoice; }catch{} installEvt=null; $("#installBtn").classList.add("hidden"); });
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $("#iosHint").classList.remove("hidden");
+if ("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ================= RAFRAÎCHISSEMENTS ================= */
+async function refreshNearby(){ if (S.pos){ try{ S.annonces=await api.nearby(S.pos.lat,S.pos.lng); }catch(e){ toast(errTxt(e)); } } renderAutour(); }
+async function refreshMine(){ try{ S.mine=await api.mine(); }catch(e){ toast(errTxt(e)); } renderDispo(); }
+async function refreshConvs(){ try{ S.convs=await api.convs(); }catch(e){ toast(errTxt(e)); } renderMessages(); renderAutour(); renderDispo(); updateBadges(); if (S.chatId) loadChat(); }
+async function refreshComments(){ try{ S.comments=await api.comments(); }catch(e){ toast(errTxt(e)); } renderAvis(); }
+async function refreshStats(){ try{ S.users=Number(await api.stats()); }catch{} renderFooter(); }
+async function refreshAll(){ await Promise.all([refreshNearby(),refreshMine(),refreshConvs(),refreshComments(),refreshStats()]); }
+
+/* ================= DÉMARRAGE ================= */
+applyStatic(); renderAll();
+try{ api = DEMO ? makeDemoApi() : await makeSupabaseApi(); }
+catch(e){ toast(t("t_offline")); api = makeDemoApi(); }
+if (DEMO) $("#demoBar").classList.remove("hidden");
+api.on((type,id)=>{
+  if (type==="demandes") refreshConvs();
+  if (type==="message"){ if (id===S.chatId) loadChat(); else { S.unread.add(id); updateBadges(); renderMessages(); } }
+});
+setInterval(()=>{ if (document.visibilityState==="visible"){ refreshNearby(); renderDispo(); } },30000);
+if (!store.get("dispo.ok")||!S.pseudo) onboarding();
+else if (S.geoWanted) geoStart();
+refreshAll();
+}
+</script>
+</body>
+</html>
