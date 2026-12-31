@@ -58,7 +58,7 @@ L'appli est une PWA complète (manifeste, icônes, service worker, HTTPS) : elle
 ## 5. Notifications push
 Deux notifications, activables séparément : réponse à ma proposition, nouvelle proposition à moins de 3 km (regroupées, une toutes les 30 minutes au maximum).
 1. Exécutez `sql/notifications-installer.sql` dans Supabase (retour en arrière : `sql/notifications-annuler.sql`).
-2. Dans Netlify, créez les variables `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` et `PUSH_SECRET` (cette dernière est dans le coffre Supabase, sous le nom `dispo_push_secret`).
-3. `VAPID_PUBLIC_KEY` doit être identique à celle de `CONFIG` dans `index.html`.
+2. Dans Netlify, créez les variables `VAPID_PRIVATE_KEY` et `PUSH_SECRET` (cette dernière est dans le coffre Supabase, sous le nom `dispo_push_secret`).
+3. La clé publique VAPID est dans `index.html` et dans `netlify/functions/notifier.mjs` : elle doit être identique aux deux endroits.
 
 La clé privée et le secret ne doivent jamais être déposés dans ce dépôt.
