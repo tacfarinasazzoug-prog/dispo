@@ -20,7 +20,7 @@ create table if not exists public.annonces (
 -- Liste des activités (modifiable : relancez ce bloc après changement)
 alter table public.annonces drop constraint if exists annonces_activite_check;
 alter table public.annonces add constraint annonces_activite_check check (activite in
-  ('course','balade','cafe','papote','verre','fete','danse','shopping','resto','visite','roller','muscu','dessin','musique','autre'));
+  ('course','balade','bricolage','coupmain','cafe','papote','verre','fete','danse','manif','shopping','resto','visite','roller','muscu','dessin','musique','autre'));
 create index if not exists annonces_actives on public.annonces (expires_at);
 create index if not exists annonces_user on public.annonces (user_id);
 

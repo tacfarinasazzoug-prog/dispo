@@ -54,3 +54,11 @@ L'appli est une PWA complète (manifeste, icônes, service worker, HTTPS) : elle
 - **Politique de confidentialité** en ligne (RGPD), **CGU**, **mentions légales** et une **adresse de contact** visible dans l'appli.
 - Outils de **modération** (déjà présents : signaler, bloquer, masquage automatique) et quelqu'un pour traiter les signalements (tables `signalements` et `commentaires` dans Supabase).
 - Remplir les questionnaires des stores sur l'âge (appli 18+), les données collectées et la localisation.
+
+## 5. Notifications push
+Deux notifications, activables séparément : réponse à ma proposition, nouvelle proposition à moins de 3 km (regroupées, une toutes les 30 minutes au maximum).
+1. Exécutez `sql/notifications-installer.sql` dans Supabase (retour en arrière : `sql/notifications-annuler.sql`).
+2. Dans Netlify, créez les variables `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` et `PUSH_SECRET` (cette dernière est dans le coffre Supabase, sous le nom `dispo_push_secret`).
+3. `VAPID_PUBLIC_KEY` doit être identique à celle de `CONFIG` dans `index.html`.
+
+La clé privée et le secret ne doivent jamais être déposés dans ce dépôt.

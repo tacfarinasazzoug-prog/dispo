@@ -1,10 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#ffffff"/>
-  <path d="M256 70C256 70 120 230 120 318a136 136 0 0 0 272 0C392 230 256 70 256 70z" fill="#19d6ef" fill-opacity=".9"/>
-  <ellipse cx="205" cy="270" rx="30" ry="17" fill="#fff" transform="rotate(-35 205 270)"/>
-  <circle cx="305" cy="380" r="11" fill="#fff" fill-opacity=".7"/>
-  <circle cx="110" cy="130" r="30" fill="#ff6b4a"/><ellipse cx="100" cy="120" rx="9" ry="5" fill="#fff" transform="rotate(-35 100 120)"/>
-  <circle cx="412" cy="150" r="24" fill="#a855f7"/><ellipse cx="404" cy="142" rx="7" ry="4" fill="#fff" transform="rotate(-35 404 142)"/>
-  <circle cx="420" cy="420" r="20" fill="#f5b400"/><ellipse cx="414" cy="414" rx="6" ry="3.5" fill="#fff" transform="rotate(-35 414 414)"/>
-  <circle cx="88" cy="410" r="18" fill="#2ecc71"/><ellipse cx="83" cy="405" rx="5" ry="3" fill="#fff" transform="rotate(-35 83 405)"/>
+<defs>
+ <clipPath id="d"><path d="M256 62 C362 62 446 144 446 248 C446 352 362 424 256 424 C150 424 66 352 66 248 C66 144 150 62 256 62 Z"/></clipPath>
+ <filter id="b18" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="b10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="#ffffff"/>
+<ellipse cx="256" cy="452" rx="150" ry="20" fill="#19d6ef" opacity=".28" filter="url(#b10)"/>
+<path d="M256 62 C362 62 446 144 446 248 C446 352 362 424 256 424 C150 424 66 352 66 248 C66 144 150 62 256 62 Z" fill="#c9f5fb"/>
+<g clip-path="url(#d)">
+ <ellipse cx="256" cy="470" rx="230" ry="120" fill="#19d6ef" opacity=".55" filter="url(#b18)"/>
+ <ellipse cx="256" cy="40" rx="200" ry="60" fill="#ffffff" opacity=".9" filter="url(#b18)"/>
+</g>
+<path d="M256 62 C362 62 446 144 446 248 C446 352 362 424 256 424 C150 424 66 352 66 248 C66 144 150 62 256 62 Z" fill="none" stroke="#ffffff" stroke-width="6"/>
+<path d="M256 62 C362 62 446 144 446 248 C446 352 362 424 256 424 C150 424 66 352 66 248 C66 144 150 62 256 62 Z" fill="none" stroke="#a9e9f4" stroke-width="2" transform="translate(256 243) scale(1.02) translate(-256 -243)"/>
+<g fill="none" stroke="#0092b3" stroke-width="7" stroke-linecap="round" opacity=".85"><path d="M256 250 L256.0 142.0 M256.0 142.0 L349.5 196.0 M256 250 L349.5 196.0 M349.5 196.0 L349.5 304.0 M256 250 L349.5 304.0 M349.5 304.0 L256.0 358.0 M256 250 L256.0 358.0 M256.0 358.0 L162.5 304.0 M256 250 L162.5 304.0 M162.5 304.0 L162.5 196.0 M256 250 L162.5 196.0 M162.5 196.0 L256.0 142.0"/></g>
+<circle cx="256.0" cy="142.0" r="27" fill="#d9f7fc" stroke="#0092b3" stroke-width="7"/><circle cx="256.0" cy="135.0" r="9.0" fill="#0092b3"/><path d="M241.0 159.0 a15.0 14.0 0 0 1 30.0 0 z" fill="#0092b3"/><circle cx="349.5" cy="196.0" r="27" fill="#d9f7fc" stroke="#0092b3" stroke-width="7"/><circle cx="349.5" cy="189.0" r="9.0" fill="#0092b3"/><path d="M334.5 213.0 a15.0 14.0 0 0 1 30.0 0 z" fill="#0092b3"/><circle cx="349.5" cy="304.0" r="27" fill="#d9f7fc" stroke="#0092b3" stroke-width="7"/><circle cx="349.5" cy="297.0" r="9.0" fill="#0092b3"/><path d="M334.5 321.0 a15.0 14.0 0 0 1 30.0 0 z" fill="#0092b3"/><circle cx="256.0" cy="358.0" r="27" fill="#d9f7fc" stroke="#0092b3" stroke-width="7"/><circle cx="256.0" cy="351.0" r="9.0" fill="#0092b3"/><path d="M241.0 375.0 a15.0 14.0 0 0 1 30.0 0 z" fill="#0092b3"/><circle cx="162.5" cy="304.0" r="27" fill="#d9f7fc" stroke="#0092b3" stroke-width="7"/><circle cx="162.5" cy="297.0" r="9.0" fill="#0092b3"/><path d="M147.5 321.0 a15.0 14.0 0 0 1 30.0 0 z" fill="#0092b3"/><circle cx="162.5" cy="196.0" r="27" fill="#d9f7fc" stroke="#0092b3" stroke-width="7"/><circle cx="162.5" cy="189.0" r="9.0" fill="#0092b3"/><path d="M147.5 213.0 a15.0 14.0 0 0 1 30.0 0 z" fill="#0092b3"/>
+<circle cx="256" cy="250" r="44" fill="#d9f7fc" stroke="#0092b3" stroke-width="8"/>
+<circle cx="256.0" cy="238.2" r="15.8" fill="#0092b3"/><path d="M229.8 280.2 a26.2 24.5 0 0 1 52.5 0 z" fill="#0092b3"/>
+<ellipse cx="166" cy="128" rx="58" ry="30" fill="#ffffff" opacity=".92" transform="rotate(-30 166 128)"/>
+<circle cx="352" cy="352" r="13" fill="#ffffff" opacity=".7"/>
 </svg>

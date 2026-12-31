@@ -48,6 +48,9 @@ button{cursor:pointer;touch-action:manipulation}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-course" viewBox="0 0 24 24"><circle cx="15" cy="4" r="2"/><path d="M13.5 7.5 11 13M8 10.5l5-2.5 3 3.5 3 .5M11 13l3.5 3-1 5M11 13l-3 4H4.5"/></symbol>
   <symbol id="i-balade" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><path d="M12 7.5v6M12 9.5l-3.5 3M12 9.5l3 2.5M12 13.5l-3 7.5M12 13.5l3 7.5M18 8v13"/></symbol>
+  <symbol id="i-bricolage" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-2 2-1.5-1.5-8.3 8.3a1.8 1.8 0 0 1-2.5-2.5l8.3-8.3-1-1z"/><path d="M4 7.5 6.5 5l2 2L6 9.5z"/><path d="M15 15l4.5 4.5"/></symbol>
+  <symbol id="i-coupmain" viewBox="0 0 24 24"><path d="M3 13.5l3.5-3 3 1.2h3.3a1.4 1.4 0 0 1 0 2.8H10"/><path d="M12.8 14.5l4.7-2.1a1.5 1.5 0 0 1 1.4 2.6L13 19H7l-4-2.5"/><path d="M13 3.5c1.2 0 2 .9 2 2 0 1.6-2 2.8-2 2.8s-2-1.2-2-2.8c0-1.1.8-2 2-2z"/></symbol>
+  <symbol id="i-manif" viewBox="0 0 24 24"><path d="M4 10v4h3l7 4V6L7 10z"/><path d="M7 14l1.2 5h2.3L9.6 14.6M17.5 9.5a3.5 3.5 0 0 1 0 5M19.5 7a7 7 0 0 1 0 10"/></symbol>
   <symbol id="i-cafe" viewBox="0 0 24 24"><path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11.5h1.5a2 2 0 0 1 0 4H16M3 21.5h15"/><path d="M8 3.5c-1 1 1 2 0 3.5M12 3.5c-1 1 1 2 0 3.5"/></symbol>
   <symbol id="i-papote" viewBox="0 0 24 24"><path d="M3 4.5h12v8H8.5L5 15.5v-3H3z"/><path d="M17.5 8.5H21v8h-2v3l-3.5-3H11v-1.5"/></symbol>
   <symbol id="i-verre" viewBox="0 0 24 24"><path d="M7 3h10l-.8 5.5a4.2 4.2 0 0 1-8.4 0zM12 13v7.5M8.5 21h7M7.6 6.5h8.8"/></symbol>
@@ -70,6 +73,8 @@ button{cursor:pointer;touch-action:manipulation}
   <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
   <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></symbol>
   <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+  <symbol id="i-off" viewBox="0 0 24 24"><path d="M12 3v8M7 6.2a8 8 0 1 0 10 0"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/></symbol>
 </svg>
 
@@ -202,12 +207,15 @@ textarea{resize:vertical;min-height:76px}
 .foot .n{display:flex;align-items:baseline;gap:8px}
 .foot .n b{font:500 24px Fredoka,sans-serif;color:var(--hi);letter-spacing:-.02em;text-shadow:0 0 14px rgb(25 214 239 / .5)}
 .foot .ios{flex-basis:100%;font-size:12.5px}
+.sign{margin:14px 0 0;text-align:center;font-size:12px;font-weight:400;line-height:1.4;color:var(--mute);opacity:.5;pointer-events:none}
 </style>
 <footer class="foot">
   <div class="n"><b id="nbUsers">—</b><span id="nbUsersTxt"></span></div>
   <button class="btn small ghost hidden" id="installBtn"><svg class="ico" style="width:17px;height:17px;vertical-align:-3px"><use href="#i-dl"/></svg> <span id="installTxt"></span></button>
+  <button class="btn small ghost" id="notifBtn"><svg class="ico" style="width:17px;height:17px;vertical-align:-3px"><use href="#i-bell"/></svg> <span id="notifTxt"></span></button>
   <p class="ios hidden" id="iosHint"></p>
 </footer>
+<p class="sign" translate="no">by +.ⴽ</p>
 </main>
 </div>
 
@@ -249,6 +257,7 @@ textarea{resize:vertical;min-height:76px}
 .modal p{color:var(--mute);margin:0 0 14px}
 .check{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;font-size:14.5px}
 .check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#0092b3}
+.check .ico{color:var(--hi);margin-top:1px}
 .reasons{display:grid;gap:6px;margin-bottom:12px}
 .langs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translateX(-50%);background:light-dark(rgb(10 34 48 / .92),rgb(25 214 239 / .92));color:light-dark(#e6fbff,#012029);padding:10px 16px;border-radius:14px;font-size:14px;z-index:30;max-width:90vw;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 0 20px -6px var(--acc)}
@@ -376,13 +385,20 @@ h2,.radarbox .hd b,.card h3{text-shadow:0 1px 0 #fff,0 2px 0 #dce9ef,0 3px 0 #cb
 .act[aria-pressed=true]{box-shadow:inset 1.5px 1.5px 0 #fff,0 3px 0 rgb(var(--w) / .6),0 18px 24px -14px rgb(var(--w) / .85)}
 .act .ico,.act[aria-pressed=true] .badge{filter:drop-shadow(0 1px 0 rgb(255 255 255 / .6))}
 .tag,.meta b{text-shadow:0 1px 0 #fff}
+
+/* Activités : une seule ligne défilante */
+.acts{display:flex!important;grid-template-columns:none!important;overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scroll-padding-inline:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:8px 4px 22px;margin:0 -4px 12px;gap:10px}
+.acts::-webkit-scrollbar{display:none}
+.act{flex:0 0 108px;scroll-snap-align:start}
+.actswrap{position:relative}
 </style>
 <script type="module">
 {
 /* ================= CONFIGURATION =================
    Laisser vide = mode démo (données fictives).
    Pour le vrai service : renseigner l'URL et la clé publique (anon) Supabase. */
-const CONFIG = { SUPABASE_URL: "https://mfgtnjqcsynzdvtyngza.supabase.co", SUPABASE_ANON_KEY: "sb_publishable_KHsUicXFj8Ovd99L1IDB7Q_tXx5qsec", RAYON_KM: 3 };
+const CONFIG = { SUPABASE_URL: "https://mfgtnjqcsynzdvtyngza.supabase.co", SUPABASE_ANON_KEY: "sb_publishable_KHsUicXFj8Ovd99L1IDB7Q_tXx5qsec", RAYON_KM: 3,
+  VAPID_PUBLIC_KEY: "BBILw8rhw0d7k5j1x5i3FmYrO-zOny6eUl-n4pU4vMzVwy3eKg-RDm9deMUSKyjN7hnVsDMdc655eDBxepwPeCk" }; // clé publique des notifications (la clé privée reste dans Netlify)
 const DEMO = !CONFIG.SUPABASE_URL;
 const KM = CONFIG.RAYON_KM;
 
@@ -391,97 +407,102 @@ const LANGS = { fr:"Français", en:"English", es:"Español", de:"Deutsch", it:"I
 const I18N = {
 fr:{brand_sub:"rayon {km} km",geo_off:"Activer",geo_search:"Recherche…",geo_active:"Localisé·e",geo_pause:"En pause",geo_refused:"Refusée",geo_error:"Indisponible",geo_demo:"Position démo",
 demo_bar:"Mode démo : personnes, messages et avis sont fictifs.",around:"Autour de vous",count0:"personne pour l'instant",count1:"1 personne dispo",countN:"{n} personnes dispo",
-nopos_t:"Qui est dispo autour de vous ?",nopos:"Activez la localisation pour voir les annonces à moins de {km} km. Elle n'est utilisée que lorsque l'appli est ouverte, et floutée à environ 500 m.",nopos_refused:"La localisation a été refusée. Vous pouvez l'autoriser dans les réglages du navigateur.",nopos_error:"Impossible d'obtenir votre position sur cet appareil.",btn_geo:"Activer la localisation",btn_demo:"Utiliser une position de démo (Paris)",
-empty_t:"Personne pour l'instant",empty:"Soyez la première personne dispo dans le coin.",btn_free:"Je suis dispo",all:"Tout",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"encore {m} min",left_h:"encore {h} h{m}",ended:"terminé",
+nopos_t:"Qui est dispo autour de vous ?",nopos:"Activez la localisation pour voir les annonces à moins de {km} km. Elle n'est utilisée que lorsque l'appli est ouverte, et floutée à environ 500 m. Exception : les notifications de périmètre, si vous les activez.",nopos_refused:"La localisation a été refusée. Vous pouvez l'autoriser dans les réglages du navigateur.",nopos_error:"Impossible d'obtenir votre position sur cet appareil.",btn_geo:"Activer la localisation",btn_demo:"Utiliser une position de démo (Paris)",
+empty_t:"Personne pour l'instant",empty:"Soyez la première personne dispo dans le coin.",btn_free:"Je propose",all:"Tout",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"encore {m} min",left_h:"encore {h} h{m}",ended:"terminé",
 join:"Je suis partant·e",open_chat:"Ouvrir le chat",sent:"Demande envoyée",no:"Pas cette fois",report:"Signaler",
-form_t:"Je suis dispo pour…",form_sub:"Les personnes à moins de {km} km verront votre annonce.",msg_l:"Un petit mot (facultatif)",msg_ph:"Ex. : footing de 5 km au parc, rythme tranquille",dur_l:"Pendant combien de temps ?",form_note:"Position floutée à environ 500 m. Seule une distance approximative est montrée. L'annonce disparaît automatiquement.",publish:"Je suis dispo !",need_geo:"Activez d'abord la localisation",
-mine_t:"Vous êtes dispo : {a}",mine_vis:"visible à {km} km",mine_req1:"1 demande à voir",mine_reqN:"{n} demandes à voir",withdraw:"Retirer mon annonce",mine_note:"Votre annonce reste visible à l'endroit où vous l'avez publiée jusqu'à sa fin. Votre position n'est pas suivie quand l'appli est fermée.",
+form_t:"Je propose…",form_sub:"Les personnes à moins de {km} km verront votre annonce.",msg_l:"Un petit mot (facultatif)",msg_ph:"Ex. : footing de 5 km au parc, rythme tranquille",dur_l:"Pendant combien de temps ?",form_note:"Position floutée à environ 500 m. Seule une distance approximative est montrée. L'annonce disparaît automatiquement.",publish:"Proposer !",need_geo:"Activez d'abord la localisation",
+mine_t:"Vous proposez : {a}",mine_vis:"visible à {km} km",mine_req1:"1 demande à voir",mine_reqN:"{n} demandes à voir",withdraw:"Retirer mon annonce",mine_note:"Votre annonce reste visible à l'endroit où vous l'avez publiée jusqu'à sa fin. Votre position n'est pas suivie quand l'appli est fermée.",
 msgs_empty_t:"Pas encore de messages",msgs_empty:"Proposez-vous sur une annonce, ou publiez la vôtre pour recevoir des demandes.",s_received:"Demandes reçues",s_convs:"Conversations",wants:"{p} veut se joindre",accept:"Accepter",refuse:"Refuser",st_open:"chat ouvert",st_refused:"refusée",st_wait:"en attente",r_recv:"demande reçue",r_yours:"votre demande",
 safety:"Retrouvez-vous dans un lieu public et prévenez un proche.",chat_ph:"Écrire un message…",chat_empty:"Dites bonjour et fixez un point de rendez-vous.",back:"Retour",send:"Envoyer",
-ob_t:"Bienvenue sur Dispo",ob:"Trouvez quelqu'un près de chez vous pour courir, se balader, papoter, faire la fête, du roller, de la musique…",ob_lang:"Langue",ob_pseudo:"Votre pseudo",ob_ph:"Ex. : Sam",ob_18:"J'ai 18 ans ou plus.",ob_geo:"J'accepte que ma position, floutée à environ 500 m, soit utilisée uniquement quand l'appli est ouverte.",ob_go:"C'est parti",
+ob_t:"Bienvenue sur Dispo",ob:"Trouvez quelqu'un près de chez vous pour courir, se balader, papoter, bricoler, se donner un coup de main, faire la fête, de la musique…",ob_lang:"Langue",ob_pseudo:"Votre pseudo",ob_ph:"Ex. : Sam",ob_18:"J'ai 18 ans ou plus.",ob_geo:"J'accepte que ma position, floutée à environ 500 m, soit utilisée uniquement quand l'appli est ouverte. Exception : les notifications de périmètre, si vous les activez.",ob_go:"C'est parti",
+gi_t:"Votre position exacte n'est pas partagée",gi_blur:"Dispo l'arrondit sur votre appareil à une zone d'environ 500 m avant de l'envoyer, et n'enregistre jamais la position exacte.",gi_seen:"Si vous publiez une annonce, les autres voient une distance et une direction approximatives.",gi_stop:"Dispo arrête le GPS dès que vous quittez l'appli. Une annonce déjà publiée, elle, reste en ligne.",nt_btn:"Activer les notifications",nt_on:"Notifications activées",nt_t:"Notifications",nt_r:"Quelqu'un répond à ma proposition",nt_z:"Nouvelle proposition à moins de {km} km",nt_zi:"Pour cela, j'accepte que Dispo garde ma dernière zone arrondie (environ 500 m), même appli fermée, 24 h au maximum. Elle est effacée dès que je coupe la localisation ou cette notification.",nt_p:"Les notifications n'affichent ni nom, ni message, ni lieu.",nt_save:"Enregistrer",nt_ios:"Sur iPhone, ajoutez d'abord Dispo à l'écran d'accueil : dans Safari, touchez Partager, puis « Sur l'écran d'accueil ». Ouvrez ensuite Dispo depuis sa nouvelle icône et revenez ici.",nt_no:"Ce navigateur ne permet pas les notifications.",nt_den:"Les notifications sont bloquées. Autorisez-les pour Dispo dans les réglages du téléphone ou du navigateur.",t_nt_on:"Notifications enregistrées",t_nt_off:"Notifications désactivées",gi_nt:"Si vous activez les notifications de périmètre, votre dernière zone arrondie est gardée 24 h au maximum, même appli fermée.",
 rq_t:"Rejoindre {p}",rq_ph:"Ex. : je peux être là dans 15 min",rq_send:"Envoyer la demande",cancel:"Annuler",
 rp_t:"Signaler",rp:"La personne sera aussi bloquée : vous ne verrez plus ses annonces et elle ne verra plus les vôtres.",reasons:["Comportement inapproprié","Spam ou arnaque","Faux profil","Semble mineur","Autre"],block_only:"Bloquer sans signaler",
 t_pseudo:"Choisissez un pseudo d'au moins 2 caractères",t_age:"L'appli est réservée aux 18 ans et plus",t_sent:"Demande envoyée",t_accepted:"Demande acceptée, le chat est ouvert",t_withdrawn:"Annonce retirée",t_published:"C'est en ligne ! Les gens autour peuvent vous rejoindre",t_reported:"Merci, signalement envoyé. Personne bloquée.",t_blocked:"Personne bloquée",t_need_geo:"Activez la localisation",t_err:"Une erreur est survenue",t_offline:"Connexion au service impossible",
-tab_around:"Autour",tab_free:"Je suis dispo",tab_msgs:"Messages",tab_reviews:"Avis",
+tab_around:"Autour",tab_free:"Je propose",tab_msgs:"Messages",tab_reviews:"Avis",
 av_t:"Votre avis sur Dispo",av_sub:"Idées, bugs, envies : écrivez librement. Les avis sont visibles par tous.",av_ph:"Ce que vous aimez, ce qui manque…",av_send:"Publier mon avis",av_del:"Supprimer",av_you:"vous",av_empty:"Aucun avis pour l'instant. Soyez le premier !",t_av_ok:"Merci pour votre avis !",t_av_del:"Avis supprimé",t_av_rep:"Avis signalé, merci",t_av_short:"Écrivez au moins quelques mots",
 users:"personnes ont déjà utilisé Dispo",users1:"personne a déjà utilisé Dispo",install:"Installer l'appli",ios:"Sur iPhone : touchez Partager, puis « Sur l'écran d'accueil ».",
-acts:{course:"Courir",balade:"Se balader",cafe:"Boire un café",papote:"Papoter",verre:"Boire un verre",fete:"Faire la fête",danse:"Danser",shopping:"Shopping",resto:"Manger",visite:"Visiter le coin",roller:"Roller",muscu:"Muscu",dessin:"Dessin",musique:"Faire de la musique",autre:"Autre"},
+acts:{bricolage:"Besoin d'aide bricolage",coupmain:"Besoin d'un coup de main",manif:"On va manifester",course:"Courir",balade:"Se balader",cafe:"Boire un café",papote:"Papoter",verre:"Boire un verre",fete:"Faire la fête",danse:"Danser",shopping:"Shopping",resto:"Manger",visite:"Visiter le coin",roller:"Roller",muscu:"Muscu",dessin:"Dessin",musique:"Faire de la musique",autre:"Autre"},
 dirs:["N","NE","E","SE","S","SO","O","NO"]},
 en:{brand_sub:"{km} km radius",geo_off:"Enable",geo_search:"Locating…",geo_active:"Located",geo_pause:"Paused",geo_refused:"Denied",geo_error:"Unavailable",geo_demo:"Demo location",
 demo_bar:"Demo mode: people, messages and reviews are fictional.",around:"Around you",count0:"nobody yet",count1:"1 person free",countN:"{n} people free",
-nopos_t:"Who's free around you?",nopos:"Turn on location to see posts within {km} km. It is only used while the app is open, and blurred to about 500 m.",nopos_refused:"Location was denied. You can allow it in your browser settings.",nopos_error:"Your location isn't available on this device.",btn_geo:"Turn on location",btn_demo:"Use a demo location (Paris)",
-empty_t:"Nobody yet",empty:"Be the first one free around here.",btn_free:"I'm free",all:"All",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"{m} min left",left_h:"{h} h{m} left",ended:"ended",
+nopos_t:"Who's free around you?",nopos:"Turn on location to see posts within {km} km. It is only used while the app is open, and blurred to about 500 m. Exception: nearby notifications, if you turn them on.",nopos_refused:"Location was denied. You can allow it in your browser settings.",nopos_error:"Your location isn't available on this device.",btn_geo:"Turn on location",btn_demo:"Use a demo location (Paris)",
+empty_t:"Nobody yet",empty:"Be the first one free around here.",btn_free:"Propose something",all:"All",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"{m} min left",left_h:"{h} h{m} left",ended:"ended",
 join:"I'm in",open_chat:"Open chat",sent:"Request sent",no:"Not this time",report:"Report",
-form_t:"I'm free to…",form_sub:"People within {km} km will see your post.",msg_l:"A short note (optional)",msg_ph:"E.g. easy 5 km run in the park",dur_l:"For how long?",form_note:"Location blurred to about 500 m. Only an approximate distance is shown. Your post disappears automatically.",publish:"I'm free!",need_geo:"Turn on location first",
-mine_t:"You're free: {a}",mine_vis:"visible within {km} km",mine_req1:"1 request to see",mine_reqN:"{n} requests to see",withdraw:"Remove my post",mine_note:"Your post stays where you published it until it ends. Your location isn't tracked when the app is closed.",
+form_t:"I propose…",form_sub:"People within {km} km will see your post.",msg_l:"A short note (optional)",msg_ph:"E.g. easy 5 km run in the park",dur_l:"For how long?",form_note:"Location blurred to about 500 m. Only an approximate distance is shown. Your post disappears automatically.",publish:"Propose!",need_geo:"Turn on location first",
+mine_t:"You propose: {a}",mine_vis:"visible within {km} km",mine_req1:"1 request to see",mine_reqN:"{n} requests to see",withdraw:"Remove my post",mine_note:"Your post stays where you published it until it ends. Your location isn't tracked when the app is closed.",
 msgs_empty_t:"No messages yet",msgs_empty:"Join someone's post, or publish yours to get requests.",s_received:"Requests received",s_convs:"Conversations",wants:"{p} wants to join",accept:"Accept",refuse:"Decline",st_open:"chat open",st_refused:"declined",st_wait:"pending",r_recv:"request received",r_yours:"your request",
 safety:"Meet in a public place and tell someone you trust.",chat_ph:"Write a message…",chat_empty:"Say hi and pick a meeting point.",back:"Back",send:"Send",
-ob_t:"Welcome to Dispo",ob:"Find someone nearby to run, stroll, chat, party, roller skate, make music…",ob_lang:"Language",ob_pseudo:"Your nickname",ob_ph:"E.g. Sam",ob_18:"I am 18 or older.",ob_geo:"I agree that my location, blurred to about 500 m, is used only while the app is open.",ob_go:"Let's go",
+ob_t:"Welcome to Dispo",ob:"Find someone nearby to run, stroll, chat, party, roller skate, make music…",ob_lang:"Language",ob_pseudo:"Your nickname",ob_ph:"E.g. Sam",ob_18:"I am 18 or older.",ob_geo:"I agree that my location, blurred to about 500 m, is used only while the app is open. Exception: nearby notifications, if you turn them on.",ob_go:"Let's go",
+gi_t:"Your exact location isn't shared",gi_blur:"Dispo rounds it on your device to an area of about 500 m before sending it, and never saves the exact one.",gi_seen:"If you publish a post, others see an approximate distance and direction.",gi_stop:"Dispo stops the GPS as soon as you leave the app. A post you've already published stays online.",nt_btn:"Turn on notifications",nt_on:"Notifications on",nt_t:"Notifications",nt_r:"Someone replies to my post",nt_z:"New post within {km} km",nt_zi:"For this, I agree that Dispo keeps my last rounded area (about 500 m), even when the app is closed, for 24 hours at most. It is erased as soon as I turn off location or this notification.",nt_p:"Notifications never show a name, message or place.",nt_save:"Save",nt_ios:"On iPhone, add Dispo to your Home Screen first: in Safari, tap Share, then “Add to Home Screen”. Then open Dispo from its new icon and come back here.",nt_no:"This browser doesn't support notifications.",nt_den:"Notifications are blocked. Allow them for Dispo in your phone or browser settings.",t_nt_on:"Notifications saved",t_nt_off:"Notifications turned off",gi_nt:"If you turn on nearby notifications, your last rounded area is kept for 24 hours at most, even when the app is closed.",
 rq_t:"Join {p}",rq_ph:"E.g. I can be there in 15 min",rq_send:"Send request",cancel:"Cancel",
 rp_t:"Report",rp:"This person will also be blocked: you won't see each other's posts anymore.",reasons:["Inappropriate behaviour","Spam or scam","Fake profile","Seems underage","Other"],block_only:"Block without reporting",
 t_pseudo:"Pick a nickname of at least 2 characters",t_age:"This app is for people 18 and over",t_sent:"Request sent",t_accepted:"Request accepted, chat is open",t_withdrawn:"Post removed",t_published:"You're live! People nearby can join you",t_reported:"Thanks, report sent. Person blocked.",t_blocked:"Person blocked",t_need_geo:"Turn on location",t_err:"Something went wrong",t_offline:"Can't reach the service",
-tab_around:"Around",tab_free:"I'm free",tab_msgs:"Messages",tab_reviews:"Reviews",
+tab_around:"Around",tab_free:"Propose",tab_msgs:"Messages",tab_reviews:"Reviews",
 av_t:"Your review of Dispo",av_sub:"Ideas, bugs, wishes: write freely. Reviews are visible to everyone.",av_ph:"What you like, what's missing…",av_send:"Post my review",av_del:"Delete",av_you:"you",av_empty:"No reviews yet. Be the first!",t_av_ok:"Thanks for your review!",t_av_del:"Review deleted",t_av_rep:"Review reported, thanks",t_av_short:"Write at least a few words",
 users:"people have already used Dispo",users1:"person has already used Dispo",install:"Install the app",ios:"On iPhone: tap Share, then “Add to Home Screen”.",
-acts:{course:"Run",balade:"Stroll",cafe:"Coffee",papote:"Chat",verre:"Grab a drink",fete:"Party",danse:"Dance",shopping:"Shopping",resto:"Eat out",visite:"Explore the area",roller:"Roller skating",muscu:"Workout",dessin:"Drawing",musique:"Make music",autre:"Other"},
+acts:{bricolage:"DIY help needed",coupmain:"Need a hand",manif:"Join a protest",course:"Run",balade:"Stroll",cafe:"Coffee",papote:"Chat",verre:"Grab a drink",fete:"Party",danse:"Dance",shopping:"Shopping",resto:"Eat out",visite:"Explore the area",roller:"Roller skating",muscu:"Workout",dessin:"Drawing",musique:"Make music",autre:"Other"},
 dirs:["N","NE","E","SE","S","SW","W","NW"]},
 es:{brand_sub:"radio {km} km",geo_off:"Activar",geo_search:"Buscando…",geo_active:"Ubicado",geo_pause:"En pausa",geo_refused:"Denegada",geo_error:"No disponible",geo_demo:"Ubicación demo",
 demo_bar:"Modo demo: personas, mensajes y opiniones son ficticios.",around:"A tu alrededor",count0:"nadie por ahora",count1:"1 persona disponible",countN:"{n} personas disponibles",
-nopos_t:"¿Quién está libre cerca de ti?",nopos:"Activa la ubicación para ver anuncios a menos de {km} km. Solo se usa con la app abierta y se difumina a unos 500 m.",nopos_refused:"Se denegó la ubicación. Puedes permitirla en los ajustes del navegador.",nopos_error:"No se puede obtener tu ubicación en este dispositivo.",btn_geo:"Activar la ubicación",btn_demo:"Usar una ubicación demo (París)",
-empty_t:"Nadie por ahora",empty:"Sé la primera persona libre por aquí.",btn_free:"Estoy libre",all:"Todo",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"quedan {m} min",left_h:"quedan {h} h{m}",ended:"terminado",
+nopos_t:"¿Quién está libre cerca de ti?",nopos:"Activa la ubicación para ver anuncios a menos de {km} km. Solo se usa con la app abierta y se difumina a unos 500 m. Excepción: las notificaciones de cercanía, si las activas.",nopos_refused:"Se denegó la ubicación. Puedes permitirla en los ajustes del navegador.",nopos_error:"No se puede obtener tu ubicación en este dispositivo.",btn_geo:"Activar la ubicación",btn_demo:"Usar una ubicación demo (París)",
+empty_t:"Nadie por ahora",empty:"Sé la primera persona libre por aquí.",btn_free:"Proponer algo",all:"Todo",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"quedan {m} min",left_h:"quedan {h} h{m}",ended:"terminado",
 join:"Me apunto",open_chat:"Abrir el chat",sent:"Solicitud enviada",no:"Esta vez no",report:"Denunciar",
-form_t:"Estoy libre para…",form_sub:"Las personas a menos de {km} km verán tu anuncio.",msg_l:"Una nota (opcional)",msg_ph:"Ej.: correr 5 km por el parque, ritmo tranquilo",dur_l:"¿Durante cuánto tiempo?",form_note:"Ubicación difuminada a unos 500 m. Solo se muestra una distancia aproximada. El anuncio desaparece solo.",publish:"¡Estoy libre!",need_geo:"Activa primero la ubicación",
-mine_t:"Estás libre: {a}",mine_vis:"visible a {km} km",mine_req1:"1 solicitud por ver",mine_reqN:"{n} solicitudes por ver",withdraw:"Retirar mi anuncio",mine_note:"Tu anuncio sigue visible donde lo publicaste hasta que termine. Tu ubicación no se sigue con la app cerrada.",
+form_t:"Propongo…",form_sub:"Las personas a menos de {km} km verán tu anuncio.",msg_l:"Una nota (opcional)",msg_ph:"Ej.: correr 5 km por el parque, ritmo tranquilo",dur_l:"¿Durante cuánto tiempo?",form_note:"Ubicación difuminada a unos 500 m. Solo se muestra una distancia aproximada. El anuncio desaparece solo.",publish:"¡Proponer!",need_geo:"Activa primero la ubicación",
+mine_t:"Propones: {a}",mine_vis:"visible a {km} km",mine_req1:"1 solicitud por ver",mine_reqN:"{n} solicitudes por ver",withdraw:"Retirar mi anuncio",mine_note:"Tu anuncio sigue visible donde lo publicaste hasta que termine. Tu ubicación no se sigue con la app cerrada.",
 msgs_empty_t:"Aún no hay mensajes",msgs_empty:"Apúntate a un anuncio o publica el tuyo para recibir solicitudes.",s_received:"Solicitudes recibidas",s_convs:"Conversaciones",wants:"{p} quiere unirse",accept:"Aceptar",refuse:"Rechazar",st_open:"chat abierto",st_refused:"rechazada",st_wait:"pendiente",r_recv:"solicitud recibida",r_yours:"tu solicitud",
 safety:"Quedad en un lugar público y avisa a alguien de confianza.",chat_ph:"Escribe un mensaje…",chat_empty:"Saluda y elegid un punto de encuentro.",back:"Volver",send:"Enviar",
-ob_t:"Bienvenido a Dispo",ob:"Encuentra a alguien cerca para correr, pasear, charlar, salir de fiesta, patinar, hacer música…",ob_lang:"Idioma",ob_pseudo:"Tu apodo",ob_ph:"Ej.: Sam",ob_18:"Tengo 18 años o más.",ob_geo:"Acepto que mi ubicación, difuminada a unos 500 m, se use solo con la app abierta.",ob_go:"Vamos",
+ob_t:"Bienvenido a Dispo",ob:"Encuentra a alguien cerca para correr, pasear, charlar, salir de fiesta, patinar, hacer música…",ob_lang:"Idioma",ob_pseudo:"Tu apodo",ob_ph:"Ej.: Sam",ob_18:"Tengo 18 años o más.",ob_geo:"Acepto que mi ubicación, difuminada a unos 500 m, se use solo con la app abierta. Excepción: las notificaciones de cercanía, si las activas.",ob_go:"Vamos",
+gi_t:"Tu ubicación exacta no se comparte",gi_blur:"Dispo la redondea en tu dispositivo a una zona de unos 500 m antes de enviarla y nunca guarda la exacta.",gi_seen:"Si publicas un anuncio, los demás ven una distancia y una dirección aproximadas.",gi_stop:"Dispo detiene el GPS en cuanto sales de la app. Un anuncio ya publicado sigue en línea.",nt_btn:"Activar las notificaciones",nt_on:"Notificaciones activadas",nt_t:"Notificaciones",nt_r:"Alguien responde a mi propuesta",nt_z:"Nueva propuesta a menos de {km} km",nt_zi:"Para ello, acepto que Dispo guarde mi última zona redondeada (unos 500 m), incluso con la app cerrada, 24 h como máximo. Se borra en cuanto desactivo la ubicación o esta notificación.",nt_p:"Las notificaciones no muestran nombres, mensajes ni lugares.",nt_save:"Guardar",nt_ios:"En iPhone, añade primero Dispo a la pantalla de inicio: en Safari, toca Compartir y luego «Añadir a pantalla de inicio». Después abre Dispo desde su nuevo icono y vuelve aquí.",nt_no:"Este navegador no permite notificaciones.",nt_den:"Las notificaciones están bloqueadas. Permítelas para Dispo en los ajustes del teléfono o del navegador.",t_nt_on:"Notificaciones guardadas",t_nt_off:"Notificaciones desactivadas",gi_nt:"Si activas las notificaciones de cercanía, tu última zona redondeada se guarda 24 h como máximo, incluso con la app cerrada.",
 rq_t:"Unirse a {p}",rq_ph:"Ej.: puedo estar ahí en 15 min",rq_send:"Enviar solicitud",cancel:"Cancelar",
 rp_t:"Denunciar",rp:"La persona también quedará bloqueada: ya no veréis vuestros anuncios.",reasons:["Comportamiento inapropiado","Spam o estafa","Perfil falso","Parece menor","Otro"],block_only:"Bloquear sin denunciar",
 t_pseudo:"Elige un apodo de al menos 2 caracteres",t_age:"La app es solo para mayores de 18 años",t_sent:"Solicitud enviada",t_accepted:"Solicitud aceptada, el chat está abierto",t_withdrawn:"Anuncio retirado",t_published:"¡Publicado! La gente cerca puede unirse",t_reported:"Gracias, denuncia enviada. Persona bloqueada.",t_blocked:"Persona bloqueada",t_need_geo:"Activa la ubicación",t_err:"Se produjo un error",t_offline:"No se puede conectar con el servicio",
-tab_around:"Cerca",tab_free:"Estoy libre",tab_msgs:"Mensajes",tab_reviews:"Opiniones",
+tab_around:"Cerca",tab_free:"Propongo",tab_msgs:"Mensajes",tab_reviews:"Opiniones",
 av_t:"Tu opinión sobre Dispo",av_sub:"Ideas, errores, deseos: escribe libremente. Las opiniones son visibles para todos.",av_ph:"Lo que te gusta, lo que falta…",av_send:"Publicar mi opinión",av_del:"Eliminar",av_you:"tú",av_empty:"Aún no hay opiniones. ¡Sé el primero!",t_av_ok:"¡Gracias por tu opinión!",t_av_del:"Opinión eliminada",t_av_rep:"Opinión denunciada, gracias",t_av_short:"Escribe al menos unas palabras",
 users:"personas ya han usado Dispo",users1:"persona ya ha usado Dispo",install:"Instalar la app",ios:"En iPhone: toca Compartir y luego «Añadir a pantalla de inicio».",
-acts:{course:"Correr",balade:"Pasear",cafe:"Tomar un café",papote:"Charlar",verre:"Tomar algo",fete:"Ir de fiesta",danse:"Bailar",shopping:"Compras",resto:"Comer",visite:"Conocer la zona",roller:"Patinar",muscu:"Gimnasio",dessin:"Dibujo",musique:"Hacer música",autre:"Otro"},
+acts:{bricolage:"Ayuda con bricolaje",coupmain:"Necesito una mano",manif:"Vamos a manifestarnos",course:"Correr",balade:"Pasear",cafe:"Tomar un café",papote:"Charlar",verre:"Tomar algo",fete:"Ir de fiesta",danse:"Bailar",shopping:"Compras",resto:"Comer",visite:"Conocer la zona",roller:"Patinar",muscu:"Gimnasio",dessin:"Dibujo",musique:"Hacer música",autre:"Otro"},
 dirs:["N","NE","E","SE","S","SO","O","NO"]},
 de:{brand_sub:"Radius {km} km",geo_off:"Aktivieren",geo_search:"Suche…",geo_active:"Geortet",geo_pause:"Pausiert",geo_refused:"Abgelehnt",geo_error:"Nicht verfügbar",geo_demo:"Demo-Standort",
 demo_bar:"Demo-Modus: Personen, Nachrichten und Bewertungen sind fiktiv.",around:"In deiner Nähe",count0:"noch niemand",count1:"1 Person frei",countN:"{n} Personen frei",
-nopos_t:"Wer hat in deiner Nähe Zeit?",nopos:"Aktiviere den Standort, um Angebote im Umkreis von {km} km zu sehen. Er wird nur bei geöffneter App genutzt und auf etwa 500 m unscharf gemacht.",nopos_refused:"Der Standort wurde abgelehnt. Du kannst ihn in den Browser-Einstellungen erlauben.",nopos_error:"Dein Standort ist auf diesem Gerät nicht verfügbar.",btn_geo:"Standort aktivieren",btn_demo:"Demo-Standort verwenden (Paris)",
-empty_t:"Noch niemand",empty:"Sei die erste Person hier in der Nähe.",btn_free:"Ich habe Zeit",all:"Alle",lt1:"< 1 km",dist:"≈ {d} km",dir:"Richt. {d}",left_m:"noch {m} Min.",left_h:"noch {h} Std.{m}",ended:"beendet",
+nopos_t:"Wer hat in deiner Nähe Zeit?",nopos:"Aktiviere den Standort, um Angebote im Umkreis von {km} km zu sehen. Er wird nur bei geöffneter App genutzt und auf etwa 500 m unscharf gemacht. Ausnahme: Umkreis-Mitteilungen, wenn du sie aktivierst.",nopos_refused:"Der Standort wurde abgelehnt. Du kannst ihn in den Browser-Einstellungen erlauben.",nopos_error:"Dein Standort ist auf diesem Gerät nicht verfügbar.",btn_geo:"Standort aktivieren",btn_demo:"Demo-Standort verwenden (Paris)",
+empty_t:"Noch niemand",empty:"Sei die erste Person hier in der Nähe.",btn_free:"Etwas vorschlagen",all:"Alle",lt1:"< 1 km",dist:"≈ {d} km",dir:"Richt. {d}",left_m:"noch {m} Min.",left_h:"noch {h} Std.{m}",ended:"beendet",
 join:"Ich bin dabei",open_chat:"Chat öffnen",sent:"Anfrage gesendet",no:"Diesmal nicht",report:"Melden",
-form_t:"Ich habe Zeit für…",form_sub:"Personen im Umkreis von {km} km sehen dein Angebot.",msg_l:"Kurze Nachricht (optional)",msg_ph:"Z. B.: lockere 5 km im Park",dur_l:"Wie lange?",form_note:"Standort auf etwa 500 m unscharf. Nur eine ungefähre Entfernung wird angezeigt. Dein Angebot verschwindet automatisch.",publish:"Ich habe Zeit!",need_geo:"Aktiviere zuerst den Standort",
-mine_t:"Du hast Zeit: {a}",mine_vis:"sichtbar im Umkreis von {km} km",mine_req1:"1 Anfrage ansehen",mine_reqN:"{n} Anfragen ansehen",withdraw:"Angebot zurückziehen",mine_note:"Dein Angebot bleibt dort sichtbar, wo du es veröffentlicht hast, bis es endet. Dein Standort wird bei geschlossener App nicht verfolgt.",
+form_t:"Ich schlage vor…",form_sub:"Personen im Umkreis von {km} km sehen dein Angebot.",msg_l:"Kurze Nachricht (optional)",msg_ph:"Z. B.: lockere 5 km im Park",dur_l:"Wie lange?",form_note:"Standort auf etwa 500 m unscharf. Nur eine ungefähre Entfernung wird angezeigt. Dein Angebot verschwindet automatisch.",publish:"Vorschlagen!",need_geo:"Aktiviere zuerst den Standort",
+mine_t:"Dein Vorschlag: {a}",mine_vis:"sichtbar im Umkreis von {km} km",mine_req1:"1 Anfrage ansehen",mine_reqN:"{n} Anfragen ansehen",withdraw:"Angebot zurückziehen",mine_note:"Dein Angebot bleibt dort sichtbar, wo du es veröffentlicht hast, bis es endet. Dein Standort wird bei geschlossener App nicht verfolgt.",
 msgs_empty_t:"Noch keine Nachrichten",msgs_empty:"Schließ dich einem Angebot an oder veröffentliche deins, um Anfragen zu bekommen.",s_received:"Erhaltene Anfragen",s_convs:"Unterhaltungen",wants:"{p} möchte mitmachen",accept:"Annehmen",refuse:"Ablehnen",st_open:"Chat offen",st_refused:"abgelehnt",st_wait:"ausstehend",r_recv:"Anfrage erhalten",r_yours:"deine Anfrage",
 safety:"Trefft euch an einem öffentlichen Ort und sag jemandem Bescheid.",chat_ph:"Nachricht schreiben…",chat_empty:"Sag Hallo und vereinbart einen Treffpunkt.",back:"Zurück",send:"Senden",
-ob_t:"Willkommen bei Dispo",ob:"Finde jemanden in der Nähe zum Laufen, Spazieren, Quatschen, Feiern, Rollschuhfahren, Musizieren…",ob_lang:"Sprache",ob_pseudo:"Dein Spitzname",ob_ph:"Z. B.: Sam",ob_18:"Ich bin mindestens 18 Jahre alt.",ob_geo:"Ich bin einverstanden, dass mein auf etwa 500 m unscharfer Standort nur bei geöffneter App genutzt wird.",ob_go:"Los geht's",
+ob_t:"Willkommen bei Dispo",ob:"Finde jemanden in der Nähe zum Laufen, Spazieren, Quatschen, Feiern, Rollschuhfahren, Musizieren…",ob_lang:"Sprache",ob_pseudo:"Dein Spitzname",ob_ph:"Z. B.: Sam",ob_18:"Ich bin mindestens 18 Jahre alt.",ob_geo:"Ich bin einverstanden, dass mein auf etwa 500 m unscharfer Standort nur bei geöffneter App genutzt wird. Ausnahme: Umkreis-Mitteilungen, wenn du sie aktivierst.",ob_go:"Los geht's",
+gi_t:"Dein genauer Standort wird nicht geteilt",gi_blur:"Dispo rundet ihn auf deinem Gerät auf einen Bereich von etwa 500 m, bevor er gesendet wird, und speichert nie den genauen Standort.",gi_seen:"Wenn du ein Angebot veröffentlichst, sehen andere eine ungefähre Entfernung und Richtung.",gi_stop:"Dispo stoppt das GPS, sobald du die App verlässt. Ein bereits veröffentlichtes Angebot bleibt online.",nt_btn:"Mitteilungen aktivieren",nt_on:"Mitteilungen aktiv",nt_t:"Mitteilungen",nt_r:"Jemand antwortet auf meinen Vorschlag",nt_z:"Neuer Vorschlag im Umkreis von {km} km",nt_zi:"Dafür stimme ich zu, dass Dispo meinen letzten gerundeten Bereich (etwa 500 m) auch bei geschlossener App höchstens 24 Stunden speichert. Er wird gelöscht, sobald ich den Standort oder diese Mitteilung ausschalte.",nt_p:"Mitteilungen zeigen weder Namen noch Nachrichten oder Orte.",nt_save:"Speichern",nt_ios:"Füge Dispo auf dem iPhone zuerst zum Home-Bildschirm hinzu: in Safari „Teilen“ antippen, dann „Zum Home-Bildschirm“. Öffne Dispo danach über das neue Symbol und komm hierher zurück.",nt_no:"Dieser Browser unterstützt keine Mitteilungen.",nt_den:"Mitteilungen sind blockiert. Erlaube sie für Dispo in den Einstellungen des Telefons oder Browsers.",t_nt_on:"Mitteilungen gespeichert",t_nt_off:"Mitteilungen ausgeschaltet",gi_nt:"Wenn du Umkreis-Mitteilungen aktivierst, wird dein letzter gerundeter Bereich höchstens 24 Stunden gespeichert, auch bei geschlossener App.",
 rq_t:"{p} begleiten",rq_ph:"Z. B.: ich kann in 15 Min. da sein",rq_send:"Anfrage senden",cancel:"Abbrechen",
 rp_t:"Melden",rp:"Die Person wird auch blockiert: Ihr seht eure Angebote nicht mehr.",reasons:["Unangemessenes Verhalten","Spam oder Betrug","Falsches Profil","Scheint minderjährig","Sonstiges"],block_only:"Blockieren ohne Meldung",
 t_pseudo:"Wähle einen Spitznamen mit mindestens 2 Zeichen",t_age:"Die App ist nur für Personen ab 18 Jahren",t_sent:"Anfrage gesendet",t_accepted:"Anfrage angenommen, der Chat ist offen",t_withdrawn:"Angebot zurückgezogen",t_published:"Online! Leute in der Nähe können mitmachen",t_reported:"Danke, Meldung gesendet. Person blockiert.",t_blocked:"Person blockiert",t_need_geo:"Aktiviere den Standort",t_err:"Ein Fehler ist aufgetreten",t_offline:"Dienst nicht erreichbar",
-tab_around:"Nähe",tab_free:"Ich habe Zeit",tab_msgs:"Nachrichten",tab_reviews:"Bewertungen",
+tab_around:"Nähe",tab_free:"Vorschlagen",tab_msgs:"Nachrichten",tab_reviews:"Bewertungen",
 av_t:"Deine Meinung zu Dispo",av_sub:"Ideen, Fehler, Wünsche: schreib frei. Bewertungen sind für alle sichtbar.",av_ph:"Was dir gefällt, was fehlt…",av_send:"Bewertung veröffentlichen",av_del:"Löschen",av_you:"du",av_empty:"Noch keine Bewertungen. Sei die erste Person!",t_av_ok:"Danke für deine Bewertung!",t_av_del:"Bewertung gelöscht",t_av_rep:"Bewertung gemeldet, danke",t_av_short:"Schreib wenigstens ein paar Worte",
 users:"Personen haben Dispo schon genutzt",users1:"Person hat Dispo schon genutzt",install:"App installieren",ios:"Auf dem iPhone: Teilen antippen, dann „Zum Home-Bildschirm“.",
-acts:{course:"Laufen",balade:"Spazieren",cafe:"Kaffee trinken",papote:"Quatschen",verre:"Etwas trinken",fete:"Feiern",danse:"Tanzen",shopping:"Shoppen",resto:"Essen gehen",visite:"Die Gegend erkunden",roller:"Rollschuh",muscu:"Krafttraining",dessin:"Zeichnen",musique:"Musik machen",autre:"Sonstiges"},
+acts:{bricolage:"Hilfe beim Heimwerken",coupmain:"Brauche eine helfende Hand",manif:"Zur Demo gehen",course:"Laufen",balade:"Spazieren",cafe:"Kaffee trinken",papote:"Quatschen",verre:"Etwas trinken",fete:"Feiern",danse:"Tanzen",shopping:"Shoppen",resto:"Essen gehen",visite:"Die Gegend erkunden",roller:"Rollschuh",muscu:"Krafttraining",dessin:"Zeichnen",musique:"Musik machen",autre:"Sonstiges"},
 dirs:["N","NO","O","SO","S","SW","W","NW"]},
 it:{brand_sub:"raggio {km} km",geo_off:"Attiva",geo_search:"Ricerca…",geo_active:"Localizzato",geo_pause:"In pausa",geo_refused:"Negata",geo_error:"Non disponibile",geo_demo:"Posizione demo",
 demo_bar:"Modalità demo: persone, messaggi e recensioni sono fittizi.",around:"Intorno a te",count0:"ancora nessuno",count1:"1 persona libera",countN:"{n} persone libere",
-nopos_t:"Chi è libero intorno a te?",nopos:"Attiva la posizione per vedere gli annunci entro {km} km. Viene usata solo con l'app aperta e sfocata a circa 500 m.",nopos_refused:"La posizione è stata negata. Puoi consentirla nelle impostazioni del browser.",nopos_error:"Impossibile ottenere la posizione su questo dispositivo.",btn_geo:"Attiva la posizione",btn_demo:"Usa una posizione demo (Parigi)",
-empty_t:"Ancora nessuno",empty:"Sii la prima persona libera qui vicino.",btn_free:"Sono libero",all:"Tutto",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"ancora {m} min",left_h:"ancora {h} h{m}",ended:"finito",
+nopos_t:"Chi è libero intorno a te?",nopos:"Attiva la posizione per vedere gli annunci entro {km} km. Viene usata solo con l'app aperta e sfocata a circa 500 m. Eccezione: le notifiche nelle vicinanze, se le attivi.",nopos_refused:"La posizione è stata negata. Puoi consentirla nelle impostazioni del browser.",nopos_error:"Impossibile ottenere la posizione su questo dispositivo.",btn_geo:"Attiva la posizione",btn_demo:"Usa una posizione demo (Parigi)",
+empty_t:"Ancora nessuno",empty:"Sii la prima persona libera qui vicino.",btn_free:"Proponi qualcosa",all:"Tutto",lt1:"< 1 km",dist:"≈ {d} km",dir:"dir. {d}",left_m:"ancora {m} min",left_h:"ancora {h} h{m}",ended:"finito",
 join:"Ci sto",open_chat:"Apri la chat",sent:"Richiesta inviata",no:"Non stavolta",report:"Segnala",
-form_t:"Sono libero per…",form_sub:"Le persone entro {km} km vedranno il tuo annuncio.",msg_l:"Un messaggio (facoltativo)",msg_ph:"Es.: corsetta di 5 km al parco, ritmo tranquillo",dur_l:"Per quanto tempo?",form_note:"Posizione sfocata a circa 500 m. Viene mostrata solo una distanza approssimativa. L'annuncio scompare da solo.",publish:"Sono libero!",need_geo:"Attiva prima la posizione",
-mine_t:"Sei libero: {a}",mine_vis:"visibile entro {km} km",mine_req1:"1 richiesta da vedere",mine_reqN:"{n} richieste da vedere",withdraw:"Ritira il mio annuncio",mine_note:"Il tuo annuncio resta visibile dove l'hai pubblicato fino alla fine. La tua posizione non viene seguita con l'app chiusa.",
+form_t:"Propongo…",form_sub:"Le persone entro {km} km vedranno il tuo annuncio.",msg_l:"Un messaggio (facoltativo)",msg_ph:"Es.: corsetta di 5 km al parco, ritmo tranquillo",dur_l:"Per quanto tempo?",form_note:"Posizione sfocata a circa 500 m. Viene mostrata solo una distanza approssimativa. L'annuncio scompare da solo.",publish:"Proponi!",need_geo:"Attiva prima la posizione",
+mine_t:"Proponi: {a}",mine_vis:"visibile entro {km} km",mine_req1:"1 richiesta da vedere",mine_reqN:"{n} richieste da vedere",withdraw:"Ritira il mio annuncio",mine_note:"Il tuo annuncio resta visibile dove l'hai pubblicato fino alla fine. La tua posizione non viene seguita con l'app chiusa.",
 msgs_empty_t:"Ancora nessun messaggio",msgs_empty:"Unisciti a un annuncio o pubblica il tuo per ricevere richieste.",s_received:"Richieste ricevute",s_convs:"Conversazioni",wants:"{p} vuole unirsi",accept:"Accetta",refuse:"Rifiuta",st_open:"chat aperta",st_refused:"rifiutata",st_wait:"in attesa",r_recv:"richiesta ricevuta",r_yours:"la tua richiesta",
 safety:"Incontratevi in un luogo pubblico e avvisa qualcuno di fiducia.",chat_ph:"Scrivi un messaggio…",chat_empty:"Saluta e scegliete un punto d'incontro.",back:"Indietro",send:"Invia",
-ob_t:"Benvenuto su Dispo",ob:"Trova qualcuno vicino per correre, passeggiare, chiacchierare, fare festa, pattinare, suonare…",ob_lang:"Lingua",ob_pseudo:"Il tuo nickname",ob_ph:"Es.: Sam",ob_18:"Ho almeno 18 anni.",ob_geo:"Accetto che la mia posizione, sfocata a circa 500 m, sia usata solo con l'app aperta.",ob_go:"Andiamo",
+ob_t:"Benvenuto su Dispo",ob:"Trova qualcuno vicino per correre, passeggiare, chiacchierare, fare festa, pattinare, suonare…",ob_lang:"Lingua",ob_pseudo:"Il tuo nickname",ob_ph:"Es.: Sam",ob_18:"Ho almeno 18 anni.",ob_geo:"Accetto che la mia posizione, sfocata a circa 500 m, sia usata solo con l'app aperta. Eccezione: le notifiche nelle vicinanze, se le attivi.",ob_go:"Andiamo",
+gi_t:"La tua posizione esatta non viene condivisa",gi_blur:"Dispo la arrotonda sul tuo dispositivo a un'area di circa 500 m prima di inviarla e non salva mai quella esatta.",gi_seen:"Se pubblichi un annuncio, gli altri vedono una distanza e una direzione approssimative.",gi_stop:"Dispo ferma il GPS appena esci dall'app. Un annuncio già pubblicato resta online.",nt_btn:"Attiva le notifiche",nt_on:"Notifiche attive",nt_t:"Notifiche",nt_r:"Qualcuno risponde alla mia proposta",nt_z:"Nuova proposta entro {km} km",nt_zi:"Per questo accetto che Dispo conservi la mia ultima zona arrotondata (circa 500 m), anche ad app chiusa, per 24 ore al massimo. Viene cancellata appena disattivo la posizione o questa notifica.",nt_p:"Le notifiche non mostrano nomi, messaggi o luoghi.",nt_save:"Salva",nt_ios:"Su iPhone aggiungi prima Dispo alla schermata Home: in Safari tocca Condividi, poi «Aggiungi alla schermata Home». Poi apri Dispo dalla nuova icona e torna qui.",nt_no:"Questo browser non supporta le notifiche.",nt_den:"Le notifiche sono bloccate. Consentile per Dispo nelle impostazioni del telefono o del browser.",t_nt_on:"Notifiche salvate",t_nt_off:"Notifiche disattivate",gi_nt:"Se attivi le notifiche nelle vicinanze, la tua ultima zona arrotondata viene conservata per 24 ore al massimo, anche ad app chiusa.",
 rq_t:"Unisciti a {p}",rq_ph:"Es.: posso esserci tra 15 min",rq_send:"Invia richiesta",cancel:"Annulla",
 rp_t:"Segnala",rp:"La persona verrà anche bloccata: non vedrete più i vostri annunci.",reasons:["Comportamento inappropriato","Spam o truffa","Profilo falso","Sembra minorenne","Altro"],block_only:"Blocca senza segnalare",
 t_pseudo:"Scegli un nickname di almeno 2 caratteri",t_age:"L'app è riservata ai maggiori di 18 anni",t_sent:"Richiesta inviata",t_accepted:"Richiesta accettata, la chat è aperta",t_withdrawn:"Annuncio ritirato",t_published:"Online! Chi è vicino può unirsi",t_reported:"Grazie, segnalazione inviata. Persona bloccata.",t_blocked:"Persona bloccata",t_need_geo:"Attiva la posizione",t_err:"Si è verificato un errore",t_offline:"Impossibile raggiungere il servizio",
-tab_around:"Vicino",tab_free:"Sono libero",tab_msgs:"Messaggi",tab_reviews:"Recensioni",
+tab_around:"Vicino",tab_free:"Propongo",tab_msgs:"Messaggi",tab_reviews:"Recensioni",
 av_t:"La tua opinione su Dispo",av_sub:"Idee, bug, desideri: scrivi liberamente. Le recensioni sono visibili a tutti.",av_ph:"Cosa ti piace, cosa manca…",av_send:"Pubblica la recensione",av_del:"Elimina",av_you:"tu",av_empty:"Ancora nessuna recensione. Sii il primo!",t_av_ok:"Grazie per la recensione!",t_av_del:"Recensione eliminata",t_av_rep:"Recensione segnalata, grazie",t_av_short:"Scrivi almeno qualche parola",
 users:"persone hanno già usato Dispo",users1:"persona ha già usato Dispo",install:"Installa l'app",ios:"Su iPhone: tocca Condividi, poi «Aggiungi alla schermata Home».",
-acts:{course:"Correre",balade:"Passeggiare",cafe:"Un caffè",papote:"Chiacchierare",verre:"Bere qualcosa",fete:"Fare festa",danse:"Ballare",shopping:"Shopping",resto:"Mangiare",visite:"Scoprire la zona",roller:"Pattinare",muscu:"Palestra",dessin:"Disegno",musique:"Fare musica",autre:"Altro"},
+acts:{bricolage:"Aiuto fai-da-te",coupmain:"Serve una mano",manif:"Andiamo a manifestare",course:"Correre",balade:"Passeggiare",cafe:"Un caffè",papote:"Chiacchierare",verre:"Bere qualcosa",fete:"Fare festa",danse:"Ballare",shopping:"Shopping",resto:"Mangiare",visite:"Scoprire la zona",roller:"Pattinare",muscu:"Palestra",dessin:"Disegno",musique:"Fare musica",autre:"Altro"},
 dirs:["N","NE","E","SE","S","SO","O","NO"]}
 };
-const ACT_KEYS = ["course","balade","cafe","papote","verre","fete","danse","shopping","resto","visite","roller","muscu","dessin","musique","autre"];
-const WATER = { course:["255 107 74","#c4381a"], balade:["46 204 113","#138a4a"], cafe:["176 122 74","#7a4a22"], papote:["59 130 246","#1d4ed8"], verre:["236 72 153","#b0175f"], fete:["250 204 21","#946500"], danse:["168 85 247","#7022c4"], shopping:["244 114 182","#b5176e"], resto:["239 68 68","#b91c1c"], visite:["20 184 166","#0b7d71"], roller:["132 204 22","#4d7c0f"], muscu:["100 116 139","#334155"], dessin:["249 115 22","#b3500a"], musique:["99 102 241","#3f3fd1"], autre:["14 165 233","#0369a1"] };
+const ACT_KEYS = ["course","balade","bricolage","coupmain","cafe","papote","verre","fete","danse","manif","shopping","resto","visite","roller","muscu","dessin","musique","autre"];
+const WATER = { bricolage:["202 138 4","#854d0e"], coupmain:["217 70 239","#a21caf"], manif:["190 18 60","#9f1239"], course:["255 107 74","#c4381a"], balade:["46 204 113","#138a4a"], cafe:["176 122 74","#7a4a22"], papote:["59 130 246","#1d4ed8"], verre:["236 72 153","#b0175f"], fete:["250 204 21","#946500"], danse:["168 85 247","#7022c4"], shopping:["244 114 182","#b5176e"], resto:["239 68 68","#b91c1c"], visite:["20 184 166","#0b7d71"], roller:["132 204 22","#4d7c0f"], muscu:["100 116 139","#334155"], dessin:["249 115 22","#b3500a"], musique:["99 102 241","#3f3fd1"], autre:["14 165 233","#0369a1"] };
 const wv = k => { const w = WATER[k] || WATER.autre; return `--w:${w[0]};--wi:${w[1]}`; };
 const DUREES = [[30,"30 min"],[60,"1 h"],[120,"2 h"],[180,"3 h"]];
 const GRID = 0.005; // ~500 m : la position exacte ne quitte jamais le téléphone
@@ -517,8 +538,8 @@ function makeDemoApi(){
   const id=()=>"d"+(seq++), now=()=>new Date().toISOString(), ago=m=>new Date(Date.now()-m*60000).toISOString();
   const emit=(k,p)=>setTimeout(()=>L.forEach(f=>f(k,p)),0);
   const pick=a=>a[Math.floor(Math.random()*a.length)];
-  const NOMS=["Léa","Malik","Inès","Tom","Sofia","Yanis","Camille","Hugo","Nora","Jules","Zoé","Lina","Sacha","Rayan","Maëlle"];
-  const TXT={course:"Footing tranquille de 8 km, allure 6 min/km",balade:"Grande balade au bord de l'eau avant le coucher du soleil",cafe:"Un café en terrasse ?",papote:"Envie de papoter un moment sur un banc",verre:"Un verre après le boulot ?",fete:"Petite fête entre amis ce soir, on cherche du monde",danse:"Soirée salsa ce soir, qui vient ?",shopping:"Je cherche une veste, avis bienvenus",resto:"Envie de ramen ce soir",visite:"Je découvre le quartier, qui me montre les coins sympas ?",roller:"Roller sur les quais, niveau débutant",muscu:"Séance muscu à la salle, binôme bienvenu",dessin:"Croquis au parc, carnet en main",musique:"Jam guitare, ramène ton instrument",autre:"Expo photo à la médiathèque"};
+  const NOMS=["Léa","Malik","Inès","Tom","Sofia","Yanis","Camille","Hugo","Nora","Jules","Zoé","Lina","Sacha","Rayan","Maëlle","Ilyes","Chloé","Bastien"];
+  const TXT={bricolage:"Je monte une étagère, qui a une perceuse ?",coupmain:"Besoin de bras pour porter un canapé, 15 min",manif:"Rassemblement place de la mairie à 14 h, on y va ensemble ?",course:"Footing tranquille de 8 km, allure 6 min/km",balade:"Grande balade au bord de l'eau avant le coucher du soleil",cafe:"Un café en terrasse ?",papote:"Envie de papoter un moment sur un banc",verre:"Un verre après le boulot ?",fete:"Petite fête entre amis ce soir, on cherche du monde",danse:"Soirée salsa ce soir, qui vient ?",shopping:"Je cherche une veste, avis bienvenus",resto:"Envie de ramen ce soir",visite:"Je découvre le quartier, qui me montre les coins sympas ?",roller:"Roller sur les quais, niveau débutant",muscu:"Séance muscu à la salle, binôme bienvenu",dessin:"Croquis au parc, carnet en main",musique:"Jam guitare, ramène ton instrument",autre:"Expo photo à la médiathèque"};
   const REP=["Super ! On se retrouve où ?","Ça marche","Je peux être là dans 20 min","Parfait, à tout à l'heure !","Je porterai une veste rouge"];
   C.push({id:id(),user:"c1",pseudo:"Camille",texte:"Super idée ! J'ai trouvé une partenaire de footing en 10 minutes.",created_at:ago(60*26)},
          {id:id(),user:"c2",pseudo:"Yanis",texte:"Ce serait top de pouvoir choisir plusieurs activités à la fois.",created_at:ago(60*5)},
@@ -583,6 +604,10 @@ async function makeSupabaseApi(){
     addComment:(pseudo,texte)=>rpc("publier_commentaire",{p_pseudo:pseudo,p_texte:texte}),
     async delComment(cid){ const { error } = await sb.from("commentaires").delete().eq("id",cid); if (error) throw error; },
     reportComment:cid=>rpc("signaler_commentaire",{p_id:cid}),
+    async pushMine(){ const { data, error } = await sb.from("abonnements_push").select("endpoint,langue,reponses,perimetre").maybeSingle(); if (error) throw error; return data; },
+    pushSave:o=>rpc("push_enregistrer",{p_endpoint:o.endpoint,p_p256dh:o.p256dh,p_auth:o.auth,p_langue:o.langue,p_reponses:o.r,p_perimetre:o.z,p_lat:o.pos?.lat??null,p_lng:o.pos?.lng??null}),
+    pushZone:p=>rpc("push_zone",{p_lat:p?.lat??null,p_lng:p?.lng??null}),
+    async pushOff(){ const { error } = await sb.from("abonnements_push").delete().eq("user_id",uid); if (error) throw error; },
     on(f){ L.push(f); }
   };
 }
@@ -603,10 +628,10 @@ function applyStatic(){
   $("#safety").textContent=t("safety");
   $("#msgIn").placeholder=t("chat_ph"); $("#msgIn").setAttribute("aria-label",t("chat_ph"));
   $("#sendBtn").setAttribute("aria-label",t("send")); $("#chatBack").setAttribute("aria-label",t("back")); $("#chatReport").setAttribute("aria-label",t("report"));
-  $("#installTxt").textContent=t("install"); $("#iosHint").textContent=t("ios");
+  $("#installTxt").textContent=t("install"); $("#iosHint").textContent=t("ios"); notifLabel();
   setGeo(S.geo); renderFooter();
 }
-function setLang(l){ if (!I18N[l]) return; LANG=l; store.set("dispo.lang",l); applyStatic(); renderAll(); }
+function setLang(l){ if (!I18N[l]) return; LANG=l; store.set("dispo.lang",l); applyStatic(); renderAll(); notifSync(); }
 $("#langSel").addEventListener("change",e=>setLang(e.target.value));
 
 /* ================= GÉOLOCALISATION (seulement appli ouverte) ================= */
@@ -618,16 +643,35 @@ function geoStart(){
   setGeo("recherche");
   watchId = navigator.geolocation.watchPosition(onPos, onPosErr, {enableHighAccuracy:false, maximumAge:60000, timeout:20000});
 }
+function geoOn(){ S.geoWanted=true; store.set("dispo.geo","1"); if (document.visibilityState==="visible") geoStart(); }
+// Message sur la protection de la position, montré avant chaque demande d'autorisation du navigateur (pas si elle est déjà accordée ou refusée).
+let geoInfoOk=false;
+async function geoAsk(){
+  if (geoInfoOk || watchId!==null || !("geolocation" in navigator)) return geoOn();
+  let etat=""; try{ etat=(await navigator.permissions.query({name:"geolocation"})).state; }catch{}
+  if (etat==="granted"||etat==="denied") return geoOn();
+  if (!$("#modal").classList.contains("hidden")) return; // ne pas écraser une fenêtre ouverte
+  S.geoWanted=false; // rien ne démarre tant que la personne n'a pas confirmé
+  openModal(`<h2>${esc(t("gi_t"))}</h2>
+    <div class="check">${icon("pin")}<span>${esc(t("gi_blur"))}</span></div>
+    <div class="check">${icon("radar")}<span>${esc(t("gi_seen"))}</span></div>
+    <div class="check">${icon("off")}<span>${esc(t("gi_stop"))}</span></div>
+    <div class="check">${icon("bell")}<span>${esc(t("gi_nt"))}</span></div>
+    <div class="row" style="margin-top:14px"><button class="btn" id="giGo">${esc(t("btn_geo"))}</button><button class="btn ghost" id="giX">${esc(t("cancel"))}</button></div>`);
+  $("#modalBox").scrollTop=0;
+  $("#giX").addEventListener("click",closeModal);
+  $("#giGo").addEventListener("click",()=>{ geoInfoOk=true; closeModal(); geoOn(); });
+}
 function geoStop(){ if (watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; } if (S.geo==="active"||S.geo==="recherche") setGeo("pause"); }
-function onPos(p){ const f=flouter(p.coords.latitude,p.coords.longitude); const moved=!S.pos||f.lat!==S.pos.lat||f.lng!==S.pos.lng; S.pos=f; setGeo("active"); if (moved){ refreshNearby(); renderDispo(); } }
-function onPosErr(e){ if (watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; } setGeo(e.code===1?"refusee":"erreur"); renderAutour(); }
+function onPos(p){ const f=flouter(p.coords.latitude,p.coords.longitude); const moved=!S.pos||f.lat!==S.pos.lat||f.lng!==S.pos.lng; S.pos=f; notifZone(moved); setGeo("active"); if (moved){ refreshNearby(); renderDispo(); } }
+function onPosErr(e){ if (watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; } if (e.code===1) notifZoneOff(); setGeo(e.code===1?"refusee":"erreur"); renderAutour(); }
 function demoPos(){ S.pos=flouter(48.8566,2.3522); setGeo("demo"); refreshNearby(); renderDispo(); }
 $("#geoBtn").addEventListener("click",()=>{
-  if (S.geo==="active"||S.geo==="recherche"){ S.geoWanted=false; store.set("dispo.geo","0"); geoStop(); setGeo("off"); return; }
-  S.geoWanted=true; store.set("dispo.geo","1"); geoStart();
+  if (S.geo==="active"||S.geo==="recherche"){ S.geoWanted=false; store.set("dispo.geo","0"); geoStop(); setGeo("off"); notifZoneOff(); return; }
+  geoAsk();
 });
 document.addEventListener("visibilitychange",()=>{
-  if (document.visibilityState==="visible"){ if (S.geoWanted) geoStart(); refreshAll(); }
+  if (document.visibilityState==="visible"){ if (S.geoWanted) geoAsk(); refreshAll(); }
   else geoStop(); // l'appli passe en arrière-plan : on coupe le GPS
 });
 window.addEventListener("pagehide",geoStop);
@@ -685,14 +729,15 @@ function renderAutour(){
 
 /* ================= RENDU : JE SUIS DISPO ================= */
 function renderDispo(){
-  const v=$("#v-dispo");
+  const v=$("#v-dispo"), prevScroll=$("#v-dispo .acts")?.scrollLeft;
+  queueMicrotask(()=>{ const a=$("#v-dispo .acts"); if (!a) return; if (prevScroll!=null) a.scrollLeft=prevScroll; else { const s=a.querySelector("[aria-pressed=true]"); if (s) a.scrollLeft=s.offsetLeft-a.clientWidth/2+s.offsetWidth/2; } });
   if (S.mine){ const m=S.mine; const n=S.convs.filter(c=>c.sens==="recue"&&c.statut==="en_attente").length;
     v.innerHTML=`<div class="mine" style="${wv(actK(m.activite))}">${badge(m.activite)}<h2>${esc(t("mine_t",{a:actL(m.activite).toLowerCase()}))}</h2><div class="meta"><b>${esc(reste(m.expires_at))}</b><span>${esc(t("mine_vis",{km:KM}))}</span></div>${m.message?`<p>« ${esc(m.message)} »</p>`:""}
       <div class="row" style="margin-top:16px">${n?`<button class="btn small" data-go="messages">${esc(n>1?t("mine_reqN",{n}):t("mine_req1"))}</button>`:""}<button class="btn small ghost" data-act="retire">${esc(t("withdraw"))}</button></div></div>
       <p class="note" style="margin-top:12px">${esc(t("mine_note"))}</p>`;
     return; }
   v.innerHTML=`<h2>${esc(t("form_t"))}</h2><p class="sub">${esc(t("form_sub",{km:KM}))}</p>
-    <div class="acts">${ACT_KEYS.map(k=>`<button class="act box" data-a="${k}" aria-pressed="${S.choix.activite===k}" style="${wv(k)}">${badge(k)}${esc(actL(k))}</button>`).join("")}</div>
+    <div class="actswrap"><div class="acts">${ACT_KEYS.map(k=>`<button class="act box" data-a="${k}" aria-pressed="${S.choix.activite===k}" style="${wv(k)}">${badge(k)}${esc(actL(k))}</button>`).join("")}</div></div>
     <label class="lbl" for="msgAnn">${esc(t("msg_l"))}</label>
     <textarea id="msgAnn" maxlength="140" placeholder="${esc(t("msg_ph"))}">${esc(S.choix.message)}</textarea>
     <div class="count"><span id="cnt">${S.choix.message.length}</span>/140</div>
@@ -764,7 +809,7 @@ function onboarding(){
     if (p.length<2) return toast(t("t_pseudo"));
     if (!$("#ob18").checked) return toast(t("t_age"));
     S.pseudo=p; store.set("dispo.pseudo",p); store.set("dispo.ok","1"); closeModal();
-    if ($("#obGeo").checked){ S.geoWanted=true; store.set("dispo.geo","1"); geoStart(); } });
+    if ($("#obGeo").checked) geoAsk(); });
 }
 function requestFlow(aid){
   const a=S.annonces.find(x=>x.id===aid); if (!a) return;
@@ -805,7 +850,7 @@ document.addEventListener("click",async e=>{
     else if (d.cdel){ await api.delComment(isNaN(+d.cdel)?d.cdel:+d.cdel); toast(t("t_av_del")); await refreshComments(); }
     else if (d.crep){ await api.reportComment(isNaN(+d.crep)?d.crep:+d.crep); toast(t("t_av_rep")); await refreshComments(); }
     else if (el.classList.contains("dot")){ const c=$("#c-"+CSS.escape(el.dataset.id)); if (c){ c.scrollIntoView({behavior:"smooth",block:"center"}); c.classList.add("flash"); setTimeout(()=>c.classList.remove("flash"),1200); } }
-    else if (d.act==="geo"){ S.geoWanted=true; store.set("dispo.geo","1"); geoStart(); }
+    else if (d.act==="geo") geoAsk();
     else if (d.act==="demopos") demoPos();
     else if (d.act==="retire"){ await api.retire(); toast(t("t_withdrawn")); await refreshMine(); }
     else if (d.act==="avis"){
@@ -834,6 +879,68 @@ const standalone = matchMedia("(display-mode: standalone)").matches || navigator
 if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) $("#iosHint").classList.remove("hidden");
 if ("serviceWorker" in navigator && location.protocol==="https:") navigator.serviceWorker.register("sw.js").catch(()=>{});
 
+/* ================= NOTIFICATIONS PUSH =================
+   Rien n'est demandé au téléphone avant un appui sur « Enregistrer ». */
+const pushOk = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+function notifPref(){ try{ return JSON.parse(store.get("dispo.push")||"null")||{r:false,z:false}; }catch{ return {r:false,z:false}; } }
+function notifActive(){ const p=notifPref(); return pushOk && Notification.permission==="granted" && (p.r||p.z); }
+function notifLabel(){ $("#notifTxt").textContent=t(notifActive()?"nt_on":"nt_btn"); }
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+async function notifSub(create){
+  const reg=await navigator.serviceWorker.ready;
+  let sub=await reg.pushManager.getSubscription();
+  const k=sub?.options?.applicationServerKey;
+  if (sub && k && b64u(k)!==CONFIG.VAPID_PUBLIC_KEY){ await sub.unsubscribe(); sub=null; }
+  if (!sub && create) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:unb64u(CONFIG.VAPID_PUBLIC_KEY)});
+  return sub;
+}
+async function notifSend(sub,p){ await api.pushSave({endpoint:sub.endpoint,p256dh:b64u(sub.getKey("p256dh")),auth:b64u(sub.getKey("auth")),langue:LANG,r:p.r,z:p.z,pos:p.z&&S.geoWanted?S.pos:null}); }
+// À l'ouverture et au changement de langue : remet l'abonnement à jour s'il a changé
+async function notifSync(){
+  const p=notifPref();
+  if (!api?.pushSave || !pushOk || !(p.r||p.z)) return;
+  try{
+    if (Notification.permission!=="granted"){ await api.pushOff(); store.set("dispo.push",""); return notifLabel(); }
+    const sub=await notifSub(true), m=await api.pushMine();
+    if (!m || m.endpoint!==sub.endpoint || m.langue!==LANG || m.reponses!==p.r || m.perimetre!==p.z) await notifSend(sub,p);
+    if (p.z && !S.geoWanted) await api.pushZone(null);
+  }catch(e){ console.warn("notifications",e); }
+}
+let zoneLe=0;
+function notifZone(moved){ if (!S.geoWanted || !api?.pushZone || !notifActive() || !notifPref().z || (!moved && Date.now()-zoneLe<3600000)) return; zoneLe=Date.now(); api.pushZone(S.pos).catch(()=>{ zoneLe=0; }); }
+function notifZoneOff(){ zoneLe=0; if (api?.pushZone && notifPref().z) api.pushZone(null).catch(e=>toast(errTxt(e))); }
+function notifFlow(){
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  const info=ios&&!standalone?t("nt_ios"):!pushOk?t("nt_no"):Notification.permission==="denied"?t("nt_den"):"";
+  if (info){ openModal(`<h2>${esc(t("nt_t"))}</h2><p>${esc(info)}</p><button class="btn ghost" id="ntX">${esc(t("back"))}</button>`); $("#ntX").addEventListener("click",closeModal); return; }
+  const p=notifPref(), on=notifActive();
+  openModal(`<h2>${esc(t("nt_t"))}</h2>
+    <label class="check"><input type="checkbox" id="ntR" ${p.r||!on?"checked":""}><span>${esc(t("nt_r"))}</span></label>
+    <label class="check"><input type="checkbox" id="ntZ" ${on&&p.z?"checked":""}><span>${esc(t("nt_z",{km:KM}))}</span></label>
+    <p class="note">${esc(t("nt_zi"))}</p><p>${esc(t("nt_p"))}</p>
+    <div class="row" style="margin-top:14px"><button class="btn" id="ntGo">${esc(t(on?"nt_save":"nt_btn"))}</button><button class="btn ghost" id="ntX">${esc(t("cancel"))}</button></div>`);
+  $("#modalBox").scrollTop=0;
+  $("#ntX").addEventListener("click",closeModal);
+  $("#ntGo").addEventListener("click",async()=>{
+    const q={r:$("#ntR").checked,z:$("#ntZ").checked}, btn=$("#ntGo"); btn.disabled=true;
+    try{
+      if (!api?.pushSave) throw new Error(t("t_offline"));
+      if (!q.r && !q.z){ await api.pushOff(); store.set("dispo.push",""); try{ await (await notifSub(false))?.unsubscribe(); }catch{} closeModal(); toast(t("t_nt_off")); return; }
+      if (await Notification.requestPermission()!=="granted"){ closeModal(); toast(t("nt_den")); return; }
+      await notifSend(await notifSub(true),q);
+      store.set("dispo.push",JSON.stringify(q)); closeModal(); toast(t("t_nt_on"));
+      if (q.z && !S.pos) geoAsk();
+    }catch(e){ toast(errTxt(e)); btn.disabled=false; }
+    finally{ notifLabel(); }
+  });
+}
+$("#notifBtn").addEventListener("click",notifFlow);
+if (DEMO) $("#notifBtn").classList.add("hidden");
+// Un appui sur la notification ouvre la bonne page
+function vueHash(h){ const v=String(h||"").replace("#",""); if (v==="messages"||v==="autour"){ closeChat(); go(v); history.replaceState(null,"",location.pathname+location.search); } }
+navigator.serviceWorker?.addEventListener("message",e=>{ if (e.data?.vue){ vueHash(e.data.vue); refreshAll(); } });
+
 /* ================= RAFRAÎCHISSEMENTS ================= */
 async function refreshNearby(){ if (S.pos){ try{ S.annonces=await api.nearby(S.pos.lat,S.pos.lng); }catch(e){ toast(errTxt(e)); } } renderAutour(); }
 async function refreshMine(){ try{ S.mine=await api.mine(); }catch(e){ toast(errTxt(e)); } renderDispo(); }
@@ -843,7 +950,7 @@ async function refreshStats(){ try{ S.users=Number(await api.stats()); }catch{} 
 async function refreshAll(){ await Promise.all([refreshNearby(),refreshMine(),refreshConvs(),refreshComments(),refreshStats()]); }
 
 /* ================= DÉMARRAGE ================= */
-applyStatic(); renderAll();
+applyStatic(); renderAll(); vueHash(location.hash);
 try{ api = DEMO ? makeDemoApi() : await makeSupabaseApi(); }
 catch(e){ toast(t("t_offline")); api = makeDemoApi(); }
 if (DEMO) $("#demoBar").classList.remove("hidden");
@@ -853,8 +960,9 @@ api.on((type,id)=>{
 });
 setInterval(()=>{ if (document.visibilityState==="visible"){ refreshNearby(); renderDispo(); } },30000);
 if (!store.get("dispo.ok")||!S.pseudo) onboarding();
-else if (S.geoWanted) geoStart();
+else if (S.geoWanted) geoAsk();
 refreshAll();
+notifSync();
 }
 </script>
 </body>
