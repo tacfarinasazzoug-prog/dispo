@@ -1,10 +1,11 @@
 // Envoi des notifications push (Web Push, RFC 8291 + VAPID RFC 8292), sans dépendance.
 // Appelée uniquement par Supabase, avec le secret partagé. Variables Netlify :
-// VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, PUSH_SECRET.
+// VAPID_PRIVATE_KEY et PUSH_SECRET.
 import crypto from "node:crypto";
 
 const SUPABASE_URL = "https://mfgtnjqcsynzdvtyngza.supabase.co";
 const SUPABASE_KEY = "sb_publishable_KHsUicXFj8Ovd99L1IDB7Q_tXx5qsec"; // clé publique, déjà dans l'appli
+const VAPID_PUBLIQUE = "BBILw8rhw0d7k5j1x5i3FmYrO-zOny6eUl-n4pU4vMzVwy3eKg-RDm9deMUSKyjN7hnVsDMdc655eDBxepwPeCk"; // clé publique, identique à celle de index.html
 const HOTES = /^(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|([a-z0-9-]+\.)+push\.apple\.com|([a-z0-9-]+\.)+notify\.windows\.com)$/;
 const b64 = b => Buffer.from(b).toString("base64url");
 const un = s => Buffer.from(s, "base64url");
@@ -44,10 +45,10 @@ export function vapid(origine, pub, priv, maintenant = Date.now()) {
 const memeSecret = (a, b) => { const h = x => crypto.createHash("sha256").update(x).digest(); return !!a && !!b && crypto.timingSafeEqual(h(a), h(b)); };
 
 export default async req => {
-  const { VAPID_PUBLIC_KEY: pub, VAPID_PRIVATE_KEY: priv, PUSH_SECRET: secret } = process.env;
+  const { VAPID_PRIVATE_KEY: priv, PUSH_SECRET: secret } = process.env, pub = VAPID_PUBLIQUE;
   if (req.method !== "POST") return new Response("Méthode refusée", { status: 405 });
   if (!memeSecret(req.headers.get("x-dispo-secret"), secret)) return new Response("Accès refusé", { status: 401 });
-  if (!pub || !priv) return new Response("Clés VAPID manquantes", { status: 500 });
+  if (!priv) return new Response("Clé VAPID manquante", { status: 500 });
   let d; try { d = await req.json(); } catch { return new Response("JSON invalide", { status: 400 }); }
   if (!["reponse", "perimetre"].includes(d?.type) || !Array.isArray(d.abonnements)) return new Response("Demande invalide", { status: 400 });
 
